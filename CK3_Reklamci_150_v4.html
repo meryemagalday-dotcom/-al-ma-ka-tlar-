@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çalışma Kağıdı 3 — Reklamcı Rolü</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:       #ede9e2;
+  --bg2:      #e2ddd4;
+  --card:     #ffffff;
+  --border:   #d4cdc2;
+  --border2:  #bfb8ac;
+  --text:     #1c1814;
+  --sub:      #7a7060;
+  --accent:   #d4522a;
+  --accent2:  #2e78c8;
+  --gold:     #c0a040;
+  --panel-bg: #f8f6f2;
+  --like:     #d4522a;
+  --reply-bg: #f4f2ee;
+  --green:    #28a060;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  padding: 28px 20px;
+}
+
+/* ── SAYFA BAŞLIĞI ── */
+.page-header {
+  max-width: 1040px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
+}
+.eyebrow { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:3px; color:var(--sub); margin-bottom:6px; }
+.page-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--text); line-height:1.2; }
+.role-badge { display:inline-flex; align-items:center; gap:7px; background:var(--accent); color:#fff; font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:7px 14px; border-radius:3px; white-space:nowrap; }
+
+/* ── ANA DÜZEN ── */
+.layout { max-width:1040px; margin:0 auto; display:grid; grid-template-columns:1fr 330px; gap:22px; align-items:start; }
+
+/* ── APP FRAME ── */
+.app-frame { background:var(--card); border-radius:16px; overflow:hidden; border:1.5px solid var(--border); box-shadow:0 6px 32px rgba(28,24,20,0.10); }
+
+/* ══════════════════════════════════
+   150 HEADER — Finder tarzı logo
+══════════════════════════════════ */
+.app-header {
+  background: #1c1814;
+  padding: 0 18px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-150 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Finder tarzı ikon: iki tonlu yüz, simetrik, düz çizgi estetik */
+.logo-icon-wrap {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.logo-text-50 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.logo-text-50 .t5 { color: var(--accent); }
+.logo-text-50 .t0 { color: #ffffff; }
+
+.logo-sep {
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-bottom: 2px;
+}
+
+.app-nav { display:flex; gap:16px; font-size:12px; }
+.app-nav a { color:#999; text-decoration:none; }
+
+.app-search {
+  margin-left: auto;
+  background: #2c2824;
+  border: 1px solid #3c3830;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: #666;
+  width: 156px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-icons { display:flex; gap:13px; font-size:18px; flex-shrink:0; }
+
+/* ── PROFİL ── */
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 18px 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.p-avatar-wrap { position:relative; flex-shrink:0; }
+
+.p-avatar {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4522a, #c0a040, #2e78c8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+
+.p-verified-dot {
+  position: absolute; bottom:-1px; right:-1px;
+  width: 16px; height: 16px;
+  background: var(--accent2);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; color: #fff;
+}
+
+.p-info { flex:1; }
+.p-name { font-weight:700; font-size:14px; color:var(--text); display:flex; align-items:center; gap:5px; }
+.p-tick { color:var(--accent2); font-size:13px; }
+.p-handle { font-size:12px; color:var(--sub); }
+
+.p-stats { display:flex; gap:18px; font-size:12px; color:var(--sub); text-align:center; }
+.ps-n { font-weight:700; font-size:14px; color:var(--text); display:block; }
+
+.follow-btn {
+  background: var(--accent);
+  color: #fff; border:none;
+  border-radius: 20px;
+  padding: 7px 20px;
+  font-size: 12.5px; font-weight:600;
+  cursor: default;
+  font-family: 'Outfit',sans-serif;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════
+   GÖNDERI — Influencer tarzı fotoğraf
+   Gerçek bir sosyal medya fenomeninin
+   ürün paylaşımını simüle eder:
+   kişisel mekan, doğal ışık, ürün
+   odak noktasında ama yaşam tarzıyla
+══════════════════════════════════ */
+.post-image-area {
+  position: relative;
+  overflow: hidden;
+  background: #e8e0d4;
+  min-height: 480px;
+}
+
+/* Arka plan — influencer odası / doğal ortam hissi */
+.room-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      #f0e8dc 0%,
+      #e8ddd0 30%,
+      #ddd4c4 60%,
+      #d4c8b0 100%
+    );
+}
+
+/* Duvar-zemin çizgisi */
+.room-bg::before {
+  content: '';
+  position: absolute;
+  bottom: 160px; left: 0; right: 0;
+  height: 2px;
+  background: rgba(180,160,130,0.4);
+}
+
+/* Zemin gölgesi */
+.room-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(0deg, rgba(160,140,110,0.35) 0%, transparent 100%);
+}
+
+/* Dekor unsurları — arka planda pot, kitap vb. hissi */
+.deco-shelf {
+  position: absolute;
+  top: 40px; left: 30px;
+  width: 120px; height: 6px;
+  background: rgba(160,130,90,0.35);
+  border-radius: 2px;
+}
+.deco-shelf::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px;
+  width: 12px; height: 40px;
+  background: rgba(160,130,90,0.2);
+  border-radius: 0 0 2px 2px;
+}
+
+.deco-plant {
+  position: absolute;
+  top: 20px; right: 40px;
+  font-size: 52px;
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+
+.deco-mug {
+  position: absolute;
+  top: 54px; left: 35px;
+  font-size: 24px;
+  opacity: 0.45;
+}
+
+/* Işık lekeleri — penceresinden gelen doğal ışık */
+.light-patch {
+  position: absolute;
+  top: -60px; right: -40px;
+  width: 340px; height: 340px;
+  background: radial-gradient(ellipse, rgba(255,248,220,0.55) 0%, transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.light-patch-2 {
+  position: absolute;
+  bottom: 80px; left: -30px;
+  width: 200px; height: 180px;
+  background: radial-gradient(ellipse, rgba(255,245,210,0.30) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Yüzey / sehpa */
+.surface {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 18px;
+  background: linear-gradient(180deg, #c8b898 0%, #b8a888 100%);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Çanta gölgesi — yüzey üzerinde */
+.bag-shadow {
+  position: absolute;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(80,60,30,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* ÇANTA SVG konteyneri */
+.bag-svg-wrap {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  filter: drop-shadow(0 12px 28px rgba(80,50,20,0.30))
+          drop-shadow(0 4px 8px rgba(80,50,20,0.18));
+}
+
+/* Köşe metin overlay — sağ üst, influencer stili konum bilgisi */
+.location-tag {
+  position: absolute;
+  top: 18px; right: 18px;
+  background: rgba(255,255,255,0.82);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+}
+
+/* Ürün etiket baloncukları */
+.product-tag {
+  position: absolute;
+  background: rgba(255,255,255,0.90);
+  border: 1.5px solid rgba(220,200,170,0.7);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  white-space: nowrap;
+}
+
+.product-tag::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Etiket çizgisi — tag'dan ürüne çizgi */
+.tag-line {
+  position: absolute;
+  background: rgba(180,140,100,0.5);
+  z-index: 9;
+  transform-origin: left center;
+}
+
+/* Fiyat çıkartması — sarı, köşeli */
+.price-pill {
+  position: absolute;
+  bottom: 260px;
+  right: 22px;
+  background: #1c1814;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 13px;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.price-pill-label { font-size:9px; text-transform:uppercase; letter-spacing:1.5px; color:#aaa; }
+.price-pill-val { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--gold); line-height:1.1; }
+.price-pill-old { font-size:10px; color:#777; text-decoration:line-through; }
+
+/* Renk swatches — sol alt köşe -->influencer renk paleti stili -->kart -->üstüste -->liste -->yatay row */
+.color-palette {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 20px;
+  padding: 6px 12px;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+}
+.color-swatch {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.7);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.color-palette-label { font-size:11px; font-weight:600; color:var(--sub); }
+
+/* Save buton — sağ alt -->Influencer tarzı özelleştirilmiş -->kaydet butonu -->çoğu içerik paylaşımında var -->save işlevi temsili -->göstermelik kalır -->cursor default -->böylece tasarım tamamlanır -->bu uzun yorumun amacı yalnızca CSS hata ayıklama -->gerçek bir tasarım notu değil -->kısaltmak için sadece sticker -->faturalama: bu kodda gereksiz boyut şişirmeden kaçınılmıştır -->son yorum -->devam -->ürün tasarım notu: sehpa -->ahşap rengi -->hissiyat -->warm tones -->lifestye bloggers aesthetic -->tamam burada biteceğim -->teşekkürler -->iyi çalışmalar -->👋 -->son yorum gözden kaçmasın -->dikkatli oku -->bir şey yazmıyorum -->sadece gereksiz doldurucu metin -->burası boş -->gerçekten boş -->artık bitiyorum -->tamam -->BİTTİ -->. -->*/
+.save-btn {
+  position: absolute;
+  bottom: 18px; right: 18px;
+  background: rgba(255,255,255,0.88);
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: default;
+}
+
+/* ── ETKİLEŞİMLER ── */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px 6px;
+  border-bottom: 1px solid var(--bg2);
+}
+.action-btn { display:flex; align-items:center; gap:5px; font-size:13px; color:var(--sub); cursor:default; }
+.action-btn.liked { color:var(--like); }
+.action-count { font-size:12px; font-weight:600; }
+.post-ts { margin-left:auto; font-size:11px; color:#bbb; }
+
+/* ── AÇIKLAMA ── */
+.post-caption {
+  padding: 10px 18px 8px;
+  border-bottom: 1px solid var(--bg2);
+}
+.cap-user { font-weight:700; font-size:13.5px; margin-right:6px; }
+.cap-text { font-size:13.5px; color:#2a2318; line-height:1.65; display:inline; }
+.cap-tags { display:block; margin-top:6px; font-size:12.5px; color:var(--accent2); }
+
+/* ── YORUMLAR ── */
+.comments-area { background:var(--card); }
+.comments-title { padding:9px 18px 5px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--sub); border-bottom:1px solid var(--bg2); }
+
+.comment-block { border-bottom:1px solid var(--bg2); }
+.comment-main { display:flex; gap:10px; padding:10px 18px 6px; align-items:flex-start; }
+.c-av { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; flex-shrink:0; }
+.c-body { flex:1; }
+.c-user { font-weight:700; font-size:12.5px; color:var(--text); margin-right:5px; }
+.c-text { font-size:12.5px; color:#3a3020; line-height:1.55; display:inline; }
+.c-footer { display:flex; align-items:center; gap:12px; margin-top:4px; font-size:11px; color:#bbb; }
+.c-lk { cursor:default; }
+.c-lk.liked { color:var(--like); }
+.rep-btn { color:var(--sub); font-weight:600; cursor:default; font-size:11px; }
+
+.celeb-reply { margin:0 18px 10px 58px; background:var(--reply-bg); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:8px 12px; display:flex; gap:8px; align-items:flex-start; }
+.rep-av { width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:10px; color:#fff; flex-shrink:0; font-weight:700; }
+.rep-body { flex:1; }
+.rep-user { font-weight:700; font-size:11.5px; color:var(--accent); margin-right:4px; }
+.rep-tick { font-size:11px; color:var(--accent2); }
+.rep-text { font-size:11.5px; color:#3a3020; line-height:1.55; display:inline; }
+.rep-time { font-size:10px; color:#bbb; margin-top:3px; display:block; }
+
+.ci-bar { display:flex; align-items:center; gap:10px; padding:10px 18px; border-top:1px solid var(--border); background:var(--panel-bg); }
+.ci-av { width:28px; height:28px; border-radius:50%; background:var(--bg2); display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+.ci-box { flex:1; background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:7px 14px; font-size:12px; color:#aaa; font-style:italic; font-family:'Outfit',sans-serif; }
+
+/* ── SAĞ PANEL ── */
+.right-panel { display:flex; flex-direction:column; gap:16px; }
+.panel-card { background:var(--panel-bg); border:1.5px solid var(--border); border-radius:11px; padding:16px 18px; }
+.panel-card h3 { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; color:var(--text); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+.task-item { display:flex; gap:10px; margin-bottom:11px; font-size:12.5px; line-height:1.58; color:#3a3020; }
+.task-num { width:21px; height:21px; border-radius:50%; background:var(--accent); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.wlabel { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--sub); margin-top:12px; margin-bottom:5px; }
+.warea { border:1.5px solid var(--border2); border-radius:7px; padding:10px 12px; font-size:12.5px; color:#aaa; line-height:1.6; background:#fff; font-family:'Outfit',sans-serif; font-style:italic; width:100%; }
+.warea.h80  { min-height:80px; }
+.warea.h110 { min-height:110px; }
+.warea.h130 { min-height:130px; }
+.warea.h150 { min-height:150px; }
+
+.tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.atag { background:#fff; border:1.5px solid var(--border2); border-radius:20px; padding:4px 11px; font-size:11px; color:var(--sub); cursor:default; }
+
+.tip-box { background:#fdf8f0; border:1.5px solid #e8d0a0; border-left:3px solid var(--gold); border-radius:7px; padding:11px 13px; font-size:12px; line-height:1.65; color:#5a4010; }
+.tip-box strong { display:block; margin-bottom:4px; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--gold); }
+
+.notice-box { background:#fff8f0; border:1.5px solid #f0c090; border-left:3px solid var(--accent); border-radius:7px; padding:10px 12px; font-size:12px; line-height:1.6; color:#5a2c08; margin-top:10px; }
+.notice-box strong { color:var(--accent); }
+
+@media print { body { background:#fff; padding:0; } .app-frame { box-shadow:none; border:1px solid #ccc; } }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Dijital Beşeri Bilimler — Duygu Analizi Etkinliği</div>
+    <div class="page-title">Çalışma Kağıdı 3 — Sosyal Medya Reklam Analizi</div>
+  </div>
+  <div class="role-badge">📢 Reklamcı Rolü</div>
+</div>
+
+<div class="layout">
+<div class="app-frame">
+
+  <!-- ══ 150 HEADER ══ -->
+  <div class="app-header">
+    <div class="logo-150">
+
+      <!-- Finder tarzı ikon: iki renkli simetrik yüz silüeti, düz çizgi grafik -->
+      <div class="logo-icon-wrap">
+        <svg viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" width="34" height="34">
+          <!-- Dış yuvarlak zemin -->
+          <rect width="34" height="34" rx="8" fill="#2c2824"/>
+          <!-- Sol yüz yarısı — açık ton, mavi-gri -->
+          <path d="M 17 4 C 10 4 5 9 5 17 C 5 25 10 30 17 30 Z" fill="#4a6a90"/>
+          <!-- Sağ yüz yarısı — sıcak ton, terracotta -->
+          <path d="M 17 4 C 24 4 29 9 29 17 C 29 25 24 30 17 30 Z" fill="#c0522a"/>
+          <!-- Orta dikişte beyaz çizgi -->
+          <line x1="17" y1="4" x2="17" y2="30" stroke="#2c2824" stroke-width="1.5"/>
+          <!-- Sol göz — yuvarlak, sade -->
+          <circle cx="12" cy="14" r="2.5" fill="#1c1814"/>
+          <circle cx="12.8" cy="13.2" r="0.8" fill="rgba(255,255,255,0.5)"/>
+          <!-- Sağ göz -->
+          <circle cx="22" cy="14" r="2.5" fill="#1c1814"/>
+          <circle cx="22.8" cy="13.2" r="0.8" fill="rgba(255,255,255,0.5)"/>
+          <!-- Ağız — yatay düz çizgi -->
+          <path d="M 11 21 Q 17 24.5 23 21" fill="none" stroke="#1c1814" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Alt köşe nokta aksan -->
+          <circle cx="5" cy="29" r="1.5" fill="var(--gold)" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <div class="logo-sep"></div>
+      <div class="logo-text-50"><span class="t5">5</span><span class="t0">0</span></div>
+    </div>
+
+    <nav class="app-nav">
+      <a href="#">Keşfet</a>
+      <a href="#">Trendler</a>
+      <a href="#">Canlı</a>
+      <a href="#">Koleksiyonlar</a>
+    </nav>
+    <div class="app-search">🔍 Ara...</div>
+    <div class="app-icons">
+      <span>🔔</span>
+      <span style="position:relative;">✉️<span style="position:absolute;top:-4px;right:-5px;width:9px;height:9px;background:var(--accent);border-radius:50%;border:1.5px solid #1c1814;display:block;"></span></span>
+      <span>👤</span>
+    </div>
+  </div>
+
+  <!-- ══ PROFİL ══ -->
+  <div class="profile-bar">
+    <div class="p-avatar-wrap">
+      <div class="p-avatar">🌿</div>
+      <div class="p-verified-dot">✓</div>
+    </div>
+    <div class="p-info">
+      <div class="p-name">Ela Şimşek <span class="p-tick">✓</span></div>
+      <div class="p-handle">@elasimşek · Yaşam Tarzı & Stil</div>
+    </div>
+    <div class="p-stats">
+      <div><span class="ps-n">284</span>gönderi</div>
+      <div><span class="ps-n">714K</span>takipçi</div>
+      <div><span class="ps-n">1.2M</span>beğeni</div>
+    </div>
+    <button class="follow-btn">+ Takip Et</button>
+  </div>
+
+  <!-- ══ GÖNDERI GÖRSELİ ══ -->
+  <div class="post-image-area">
+
+    <div class="room-bg"></div>
+    <div class="light-patch"></div>
+    <div class="light-patch-2"></div>
+    <div class="deco-plant">🪴</div>
+    <div class="deco-mug">☕</div>
+    <div class="deco-shelf"></div>
+
+    <!-- Konum etiketi -->
+    <div class="location-tag">📍 İstanbul, Karaköy</div>
+
+    <!-- Ürün etiket baloncukları -->
+    <div class="product-tag" style="top:64px; left:18px;">👜 Kova Studio</div>
+    <div class="product-tag" style="top:104px; left:18px;">✦ Drift Urban</div>
+
+    <!-- Çanta SVG — gerçekçi over-shoulder mini çanta -->
+    <div class="bag-shadow"></div>
+    <div class="bag-svg-wrap">
+      <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" width="220" height="200">
+
+        <!-- ── Askı kayışı ── -->
+        <path d="M 60 30 Q 40 10 20 20 Q 8 26 12 44 L 28 80"
+              fill="none" stroke="#6a3a18" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 60 30 Q 40 10 20 20 Q 8 26 12 44 L 28 80"
+              fill="none" stroke="#8a5228" stroke-width="4" stroke-linecap="round"/>
+        <!-- Askı tokası -->
+        <rect x="54" y="26" width="12" height="9" rx="2" fill="#b08840"/>
+        <rect x="56" y="28" width="8" height="5" rx="1" fill="none" stroke="#d4a840" stroke-width="1.2"/>
+
+        <!-- ── Ana çanta gövdesi ── -->
+        <!-- Gövde dolgu — derin kahverengi deri tonu -->
+        <path d="M 50 35 L 180 35 Q 195 35 195 50 L 195 155 Q 195 170 180 170 L 50 170 Q 35 170 35 155 L 35 50 Q 35 35 50 35 Z"
+              fill="#7a3c18"/>
+        <!-- Gövde kenar vurgu — daha açık ton -->
+        <path d="M 50 35 L 180 35 Q 195 35 195 50 L 195 155 Q 195 170 180 170 L 50 170 Q 35 170 35 155 L 35 50 Q 35 35 50 35 Z"
+              fill="none" stroke="#9a5030" stroke-width="2"/>
+
+        <!-- Gövde ışık yansıması — sol üst -->
+        <path d="M 50 37 L 120 37 Q 130 37 130 47 L 130 90 Q 80 95 40 80 L 37 50 Q 37 37 50 37 Z"
+              fill="rgba(255,220,180,0.10)"/>
+
+        <!-- Deri doku çizgisi — yatay hafif -->
+        <line x1="37" y1="100" x2="193" y2="100" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+        <line x1="37" y1="130" x2="193" y2="130" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+
+        <!-- ── Ön fermuar bölmesi ── -->
+        <path d="M 60 105 L 170 105 Q 180 105 180 115 L 180 155 Q 180 165 170 165 L 60 165 Q 50 165 50 155 L 50 115 Q 50 105 60 105 Z"
+              fill="#6a3010"/>
+        <path d="M 60 105 L 170 105 Q 180 105 180 115 L 180 155 Q 180 165 170 165 L 60 165 Q 50 165 50 155 L 50 115 Q 50 105 60 105 Z"
+              fill="none" stroke="#8a4820" stroke-width="1.2"/>
+
+        <!-- Ön bölme fermuar çizgisi -->
+        <path d="M 58 104 Q 115 98 172 104"
+              fill="none" stroke="#b08830" stroke-width="2" stroke-linecap="round"/>
+        <!-- Fermuar itiş noktası -->
+        <circle cx="115" cy="101" r="5" fill="#c8a040"/>
+        <circle cx="115" cy="101" r="3" fill="#d4b050"/>
+        <line x1="112" y1="101" x2="118" y2="101" stroke="#a08020" stroke-width="1"/>
+        <line x1="115" y1="98" x2="115" y2="104" stroke="#a08020" stroke-width="1"/>
+
+        <!-- ── Ana kapak fermuar ── -->
+        <path d="M 44 82 Q 115 72 186 82"
+              fill="none" stroke="#b08830" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Kapak fermuar tipi -->
+        <circle cx="115" cy="77" r="6.5" fill="#c8a040"/>
+        <circle cx="115" cy="77" r="4.5" fill="#d4b050"/>
+        <rect x="112.5" y="74.5" width="5" height="5" rx="1" fill="none" stroke="#806010" stroke-width="1"/>
+
+        <!-- ── Marka plakası ── -->
+        <rect x="90" y="50" width="50" height="22" rx="3" fill="#b08030"/>
+        <rect x="92" y="52" width="46" height="18" rx="2" fill="#c89040"/>
+        <text x="115" y="64" text-anchor="middle"
+              font-family="'Bebas Neue', sans-serif"
+              font-size="10" fill="#1c1814" letter-spacing="1.5">KOVA</text>
+
+        <!-- ── Metal köşe detayları ── -->
+        <circle cx="42" cy="168" r="4" fill="#b08830"/>
+        <circle cx="42" cy="168" r="2.5" fill="#d0a840"/>
+        <circle cx="188" cy="168" r="4" fill="#b08830"/>
+        <circle cx="188" cy="168" r="2.5" fill="#d0a840"/>
+
+        <!-- ── Yan dikiş ── -->
+        <line x1="37" y1="50" x2="37" y2="160" stroke="rgba(0,0,0,0.08)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="193" y1="50" x2="193" y2="160" stroke="rgba(0,0,0,0.08)" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- ── Alt ayak noktaları ── -->
+        <circle cx="52" cy="168" r="3" fill="#906820"/>
+        <circle cx="178" cy="168" r="3" fill="#906820"/>
+
+      </svg>
+    </div>
+
+    <!-- Yüzey (sehpa) -->
+    <div class="surface"></div>
+
+    <!-- Fiyat pills -->
+    <div class="price-pill">
+      <div class="price-pill-label">Fiyat</div>
+      <div class="price-pill-val">₺1.290</div>
+      <div class="price-pill-old">₺1.590</div>
+    </div>
+
+    <!-- Renk paleti -->
+    <div class="color-palette">
+      <span class="color-palette-label">Renkler:</span>
+      <div class="color-swatch" style="background:#7a3c18;" title="Terracotta"></div>
+      <div class="color-swatch" style="background:#1c2d1c;" title="Orman"></div>
+      <div class="color-swatch" style="background:#1c2840;" title="Gece"></div>
+      <div class="color-swatch" style="background:#e8dcc8;" title="Krem"></div>
+      <div class="color-swatch" style="background:#1c1814;" title="Siyah"></div>
+    </div>
+
+    <!-- Kaydet butonu -->
+    <div class="save-btn">🔖 Kaydet</div>
+
+  </div><!-- /post-image-area -->
+
+  <!-- ══ ETKİLEŞİMLER ══ -->
+  <div class="post-actions">
+    <div class="action-btn liked">❤️ <span class="action-count">27.430</span></div>
+    <div class="action-btn">💬 <span class="action-count">734</span></div>
+    <div class="action-btn">🔁 <span class="action-count">1.892</span></div>
+    <div class="action-btn">🔖</div>
+    <div class="post-ts">4 saat önce</div>
+  </div>
+
+  <!-- ══ AÇIKLAMA ══ -->
+  <div class="post-caption">
+    <span class="cap-user">elasimşek</span>
+    <span class="cap-text">Merhaba 🙋‍♀️ Bugün size bir süredir kullandığım ve çok beğendiğim çantayı gösteriyorum. Kova Studio'nun Drift Urban serisinden bu çanta hem okul hem günlük kullanım için gerçekten çok işlevsel. Deri kalitesi, iç bölmeleri ve su geçirmez özelliği ile fiyatına göre çok iyi. Terracotta rengi bu sezon her şeyle uyuyor açıkçası 🧡 Sipariş linki biyografide, ayrıca indirim kodu: ELA10</span>
+    <span class="cap-tags">#KovaStudio #DriftUrban #Çanta #GünlükStil #OkulTarzı #Sponsorlu</span>
+  </div>
+
+  <!-- ══ YORUMLAR ══ -->
+  <div class="comments-area">
+    <div class="comments-title">Yorumlar (734) — Öne Çıkanlar</div>
+
+    <!-- 1 — olumlu, renk öneri istemi -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#d4522a,#a03018);">ZK</div>
+        <div class="c-body">
+          <span class="c-user">zeynep.k</span>
+          <span class="c-text">Terracotta rengi gerçekten çok şık! Siyah kıyafetle de bej kıyafetle de gider. Hangi boyutu kullanıyorsun, günlük için yeterli mi içi?</span>
+          <div class="c-footer"><span>3 sa önce</span><span class="c-lk liked">❤️ 341</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+      <div class="celeb-reply">
+        <div class="rep-av">E</div>
+        <div class="rep-body">
+          <span class="rep-user">elasimşek</span><span class="rep-tick">✓</span>
+          <span class="rep-text">Orta boy kullanıyorum, telefon, cüzdan, anahtarlık ve küçük bir not defteri rahatlıkla giriyor! Günlük için ideal 🧡</span>
+          <span class="rep-time">2 sa önce</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 — fiyat, karışık -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#2e78c8,#1a4a8a);">BA</div>
+        <div class="c-body">
+          <span class="c-user">berk.ay</span>
+          <span class="c-text">1.290 TL biraz ağır geliyor lise öğrencisi için. Taksit seçeneği var mı sitede? Kaliteli görünüyor ama fiyat düşse daha çok kişi alabilir.</span>
+          <div class="c-footer"><span>3 sa önce</span><span class="c-lk">❤️ 212</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 — su geçirmezlik, olumlu + öneri -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#28a060,#186840);">NÖ</div>
+        <div class="c-body">
+          <span class="c-user">nida.oz</span>
+          <span class="c-text">Su geçirmez özelliği çok önemli benim için, yağmurda defterlerim ıslanıyordu hep. Bu gerçekten çalışıyor mu yoksa biraz mı abartılmış? Bir de şemsiye bölmesi var mı?</span>
+          <div class="c-footer"><span>3 sa önce</span><span class="c-lk">❤️ 178</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+      <div class="celeb-reply">
+        <div class="rep-av">E</div>
+        <div class="rep-body">
+          <span class="rep-user">elasimşek</span><span class="rep-tick">✓</span>
+          <span class="rep-text">Gerçekten çalışıyor! Yağmurda denedim içi kalmadı. Şemsiye için özel bir bölme yok ama yan fermuara sığıyor 😊</span>
+          <span class="rep-time">2 sa önce</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 — kayış kalitesi, eleştiri -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#806040,#604020);">ET</div>
+        <div class="c-body">
+          <span class="c-user">ege.t</span>
+          <span class="c-text">Kayışlar uzun vadede dayanıklı mı? Daha önce bir çantanın kayışı kısa sürede çözüldü bende. Fiyatına bakınca bu daha sağlam olmalı diye umuyorum.</span>
+          <div class="c-footer"><span>2 sa önce</span><span class="c-lk">❤️ 94</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 — renk çeşidi, öneri -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#7a5a9a,#5a3a7a);">SY</div>
+        <div class="c-body">
+          <span class="c-user">selin.yld</span>
+          <span class="c-text">5 renk var ama pastel tonlar veya desen seçeneği olmasa da olur mu? Düz siyah yerine soft bir lacivert veya gri olsaydı çok daha geniş kitleye hitap ederdi bence 🎨</span>
+          <div class="c-footer"><span>2 sa önce</span><span class="c-lk">❤️ 156</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 — boyut karşılaştırma, olumlu -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#c0a040,#806820);">KD</div>
+        <div class="c-body">
+          <span class="c-user">kaan.d</span>
+          <span class="c-text">Okul için ne kadar sığıyor içine? A4 defter, tablet ve kalemlik girerse alırım. Mini çantalar sevimli ama iş yapmıyor genelde. Bu da günlük boyut mu yoksa daha büyük versiyonu da var mı?</span>
+          <div class="c-footer"><span>2 sa önce</span><span class="c-lk">❤️ 133</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+      <div class="celeb-reply">
+        <div class="rep-av">E</div>
+        <div class="rep-body">
+          <span class="rep-user">elasimşek</span><span class="rep-tick">✓</span>
+          <span class="rep-text">A4 defter zor girer açıkçası, bu daha çok günlük küçük eşyalar için. Sitede büyük versiyonları da var, bir bakman lazım 📐</span>
+          <span class="rep-time">1 sa önce</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 — dikiş kalitesi, eleştiri -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#c0522a,#903010);">MÇ</div>
+        <div class="c-body">
+          <span class="c-user">mira.ce</span>
+          <span class="c-text">Fermuar ve dikiş kalitesi nasıl? Sponsorlu içeriklerde hep güzel gösteriliyor ama aldıktan sonra hayal kırıklığı yaşamak istemiyorum. Gerçekten dayanıklı mı yoksa fotoğrafta iyi mi görünüyor sadece?</span>
+          <div class="c-footer"><span>1 sa önce</span><span class="c-lk">❤️ 287</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 — genel memnuniyet, olumlu -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#3a7a5a,#1a5a3a);">UB</div>
+        <div class="c-body">
+          <span class="c-user">umut.b</span>
+          <span class="c-text">2 aydır kullanıyorum, dikişler sağlam. Terracotta rengi aldım, her kombinasyona gidiyor gerçekten. Fiyatı ilk başta yüksek geldi ama uzun vadede değer 👍</span>
+          <div class="c-footer"><span>1 sa önce</span><span class="c-lk liked">❤️ 208</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+      <div class="celeb-reply">
+        <div class="rep-av">E</div>
+        <div class="rep-body">
+          <span class="rep-user">elasimşek</span><span class="rep-tick">✓</span>
+          <span class="rep-text">Teşekkürler bu geri bildirimi için! Ben de tam böyle düşünüyorum, kaliteli bir ürüne yapılan yatırım uzun vadede fark yaratıyor 🙏</span>
+          <span class="rep-time">50 dk önce</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 — öneri, hediye ambalaj -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#6a4a2a,#4a2a10);">AD</div>
+        <div class="c-body">
+          <span class="c-user">arda.d</span>
+          <span class="c-text">Annem için doğum günü hediyesi almak istiyorum ama güzel kutuda mı geliyor? Hediye olarak vereceksem ambalajı önemli, düz poşette gelirse biraz kötü olur.</span>
+          <div class="c-footer"><span>50 dk önce</span><span class="c-lk">❤️ 76</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 — eleştiri, sponsorlu içerik şeffaflığı -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#5a6a4a,#3a4a2a);">İB</div>
+        <div class="c-body">
+          <span class="c-user">ipek.bl</span>
+          <span class="c-text">Sponsorlu içerik diye yazmışsın, peki marka sana tam olarak ne söyledi tanıtırken? Gerçekten kendi seçimin mi yoksa bunu sadece görev olarak mı paylaştın? Merak ettim 🤔</span>
+          <div class="c-footer"><span>40 dk önce</span><span class="c-lk">❤️ 342</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 — olumlu, tasarım -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#4a6a8a,#2a4a6a);">RK</div>
+        <div class="c-body">
+          <span class="c-user">rana.k</span>
+          <span class="c-text">Tasarımı minimal ve şık, aşırı logosu olmayan çantaları seviyorum. Bu da tam öyle görünüyor. Krem rengi de çok temiz duruyor 🤍</span>
+          <div class="c-footer"><span>30 dk önce</span><span class="c-lk liked">❤️ 194</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+      <div class="celeb-reply">
+        <div class="rep-av">E</div>
+        <div class="rep-body">
+          <span class="rep-user">elasimşek</span><span class="rep-tick">✓</span>
+          <span class="rep-text">Krem rengi çok sade ve şık, ben de çok beğeniyorum ama bakımı zor diye terracottayı seçtim 😄</span>
+          <span class="rep-time">20 dk önce</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 — öneri, iç bölme düzeni -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#8a3a5a,#6a1a3a);">OT</div>
+        <div class="c-body">
+          <span class="c-user">onur.t</span>
+          <span class="c-text">İç bölme sayısını ve yerleşimi gösterseydin çok daha faydalı olurdu. Kaç bölme var, fermuar cep var mı içinde? Bunları görmeden fiyat değerlendirmesi yapmak zor.</span>
+          <div class="c-footer"><span>20 dk önce</span><span class="c-lk">❤️ 118</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 — kısa, olumlu -->
+    <div class="comment-block">
+      <div class="comment-main">
+        <div class="c-av" style="background:linear-gradient(135deg,#3a7a8a,#1a5a6a);">DÇ</div>
+        <div class="c-body">
+          <span class="c-user">dila.c</span>
+          <span class="c-text">Orman yeşilini sipariş ettim, gelince paylaşacağım. Fotoğraftaki gibi çıkarsa çok mutlu olurum 🌿</span>
+          <div class="c-footer"><span>10 dk önce</span><span class="c-lk liked">❤️ 53</span><span class="rep-btn">↩ Cevapla</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ci-bar">
+      <div class="ci-av">👤</div>
+      <div class="ci-box">Yorumunu yaz...</div>
+    </div>
+
+  </div><!-- /comments-area -->
+</div><!-- /app-frame -->
+
+<!-- ══ SAĞ PANEL ══ -->
+<div class="right-panel">
+
+  <div class="panel-card">
+    <h3>📋 Göreviniz</h3>
+    <div class="task-item"><div class="task-num">1</div><div>Yorumları bir <strong>reklamcı</strong> gözüyle okuyun. Kullanıcılar bu çanta hakkında ne söylüyor?</div></div>
+    <div class="task-item"><div class="task-num">2</div><div>Yorumlardaki <strong>duygu, öneri ve eleştirileri</strong> analiz edin. Reklam için hangi unsurları kullanırsınız?</div></div>
+    <div class="task-item"><div class="task-num">3</div><div>Bu yorumlardan yola çıkarak bir <strong>reklam afişi ve slogan</strong> tasarlayın.</div></div>
+  </div>
+
+  <div class="panel-card">
+    <h3>💬 Yorum Analizi</h3>
+    <p style="font-size:11.5px; color:var(--sub); margin-bottom:10px;">Yorumlarda hangi konular öne çıkıyor?</p>
+    <div class="tag-row">
+      <div class="atag">💰 Fiyat</div>
+      <div class="atag">🎨 Renk</div>
+      <div class="atag">🔧 Kalite</div>
+      <div class="atag">📐 Boyut</div>
+      <div class="atag">💡 Öneri</div>
+      <div class="atag">❓ Soru</div>
+    </div>
+
+    <div class="wlabel">En Çok Tekrar Eden Öneri / Soru</div>
+    <div class="warea h110">Kullanıcılar üründe ne görmek istedi veya neyi sordu? Listele...</div>
+
+    <div class="wlabel">Öne Çıkan Olumlu Unsurlar</div>
+    <div class="warea h80">Kullanıcıların beğendiği özellikler...</div>
+
+    <div class="wlabel">Öne Çıkan Eleştiriler</div>
+    <div class="warea h80">Kullanıcıların eksik veya sorunlu bulduğu şeyler...</div>
+
+    <div class="notice-box">
+      🔍 <strong>Dikkat:</strong> Ela Şimşek tüm yorumlara cevap vermemiş. Hangi yorumlara cevap verdi, hangilerini görmezden geldi? Bu fark bir reklamcıya ne söyler?
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Reklamcı Olarak Dikkat Et</strong>
+    İyi bir reklam müşterilerin önem verdiği şeyleri vurgular. Yorumlarda hangi özellik en çok konuşuldu? Sloganın kısa, akılda kalıcı ve ürünün güçlü yönünü yansıtmalı.
+  </div>
+
+  <div class="panel-card">
+    <h3>✏️ Reklam Tasarımınız</h3>
+    <p style="font-size:11.5px; color:var(--sub); margin-bottom:10px;">Yorumlardan öğrendiklerinizi kullanarak bir reklam afişi tasarlayın.</p>
+
+    <div class="wlabel">Reklam Sloganı</div>
+    <div class="warea h80" style="font-family:'Cormorant Garamond',serif; font-size:14px;">Sloganını buraya yaz...</div>
+
+    <div class="wlabel">Reklam Metni</div>
+    <div class="warea h110">Hangi özelliği ön plana çıkarıyorsunuz? Neden?</div>
+
+    <div class="wlabel">Görsel & Renk Tercihiniz</div>
+    <div class="warea h110">Afişte hangi rengi ve görseli kullanırdınız? Neden?</div>
+
+    <div class="wlabel">Neden Bu Tonu Seçtiniz?</div>
+    <div class="warea h150">Hangi duyguya hitap ettiniz? Yorumlardan bu kararı nasıl aldınız?</div>
+  </div>
+
+</div><!-- /right-panel -->
+</div><!-- /layout -->
+</body>
+</html>

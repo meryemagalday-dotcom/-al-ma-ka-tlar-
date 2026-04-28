@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çalışma Kağıdı — Rehber Öğretmen Rolü</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* ── GENEL SAYFA ───────────────────────────────────────── */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:       #f5f4f0;
+  --card:     #ffffff;
+  --border:   #e2e0da;
+  --text:     #1a1a1a;
+  --sub:      #6b6b6b;
+  --accent:   #2a5cff;
+  --accent2:  #ff4d6d;
+  --green:    #00b37e;
+  --yellow:   #f5a623;
+  --purple:   #7c3aed;
+  --app-bg:   #fafaf8;
+  --app-border:#ddd9d0;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 24px;
+}
+
+/* ── SAYFA BAŞLIĞI ─────────────────────────────────────── */
+.page-header {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--text);
+}
+
+.page-header-left h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+
+.page-header-left h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.page-header-right {
+  text-align: right;
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 2;
+  flex-shrink: 0;
+}
+
+.role-badge {
+  display: inline-block;
+  background: var(--text);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+/* ── ANA DÜZEN ─────────────────────────────────────────── */
+.layout {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── SOSYAl MEDYA UYGULAMASI ───────────────────────────── */
+.app-frame {
+  background: var(--app-bg);
+  border: 1.5px solid var(--app-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+/* Uygulama üst bar */
+.app-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--app-border);
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-logo {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-topbar-icons {
+  margin-left: auto;
+  display: flex;
+  gap: 14px;
+  font-size: 20px;
+  color: #333;
+}
+
+/* Profil bölümü */
+.profile-section {
+  background: #fff;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.profile-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--app-border);
+}
+
+.profile-stats {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.stat { text-align: center; }
+.stat-num { font-weight: 700; font-size: 16px; display: block; }
+.stat-lbl { font-size: 11px; color: var(--sub); }
+
+.profile-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+.profile-handle { font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+.profile-bio {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.profile-btn {
+  width: 100%;
+  padding: 7px;
+  border: 1.5px solid var(--app-border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: default;
+  font-family: inherit;
+}
+
+/* Grid foto önizleme */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.photo-thumb {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-thumb.mood1 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+.photo-thumb.mood2 { background: linear-gradient(135deg, #a8c8f8, #c8f0ff); }
+.photo-thumb.mood3 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+.photo-thumb.mood4 { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+.photo-thumb.mood5 { background: linear-gradient(135deg, #ffeaa7, #dfe6e9); }
+.photo-thumb.mood6 { background: linear-gradient(135deg, #fd79a8, #e17055); }
+
+.photo-thumb-label {
+  position: absolute;
+  bottom: 4px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 9px;
+  color: rgba(0,0,0,0.45);
+  font-weight: 500;
+}
+
+/* Sekme bar */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--app-border);
+  background: #fff;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+  cursor: default;
+}
+
+.tab-item.active {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+/* Gönderi akışı */
+.feed {
+  padding: 0;
+}
+
+.post {
+  background: #fff;
+  border-bottom: 1px solid var(--app-border);
+  padding: 0;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 8px;
+}
+
+.post-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--app-border);
+}
+
+.post-meta { flex: 1; }
+.post-username { font-weight: 700; font-size: 13px; }
+.post-time { font-size: 11px; color: var(--sub); }
+.post-more { color: var(--sub); font-size: 18px; cursor: default; }
+
+/* Gönderi görseli */
+.post-image {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  padding: 24px 16px;
+  gap: 10px;
+  position: relative;
+}
+
+.post-image.img1 { background: linear-gradient(160deg, #e8f4f8, #c8e6f5); }
+.post-image.img2 { background: linear-gradient(160deg, #fef9e7, #fdebd0); }
+.post-image.img3 { background: linear-gradient(160deg, #f8f9fa, #e9ecef); }
+.post-image.img4 { background: linear-gradient(160deg, #fce4ec, #f8bbd0); }
+.post-image.img5 { background: linear-gradient(160deg, #e8f5e9, #dcedc8); }
+
+.post-image-text {
+  font-size: 13px;
+  color: rgba(0,0,0,0.45);
+  text-align: center;
+  font-style: italic;
+  margin-top: 6px;
+}
+
+/* Not kağıdı efekti görseli için */
+.note-paper {
+  background: #fffef5;
+  border: 1px solid #e0d9b5;
+  border-radius: 4px;
+  padding: 14px 16px;
+  width: 85%;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #333;
+  font-family: 'Courier New', monospace;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.note-paper::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0; bottom: 0;
+  border-left: 1.5px solid #f0a0a0;
+}
+
+.note-paper-lines {
+  padding-left: 20px;
+}
+
+/* Tepkiler */
+.post-actions {
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px 4px;
+  font-size: 20px;
+}
+
+.action-btn { cursor: default; display: flex; align-items: center; gap: 3px; }
+.action-count { font-size: 12px; color: var(--sub); font-family: 'DM Sans'; }
+.heart { color: #ed4956; }
+
+/* Beğeni metni */
+.post-likes {
+  padding: 2px 14px 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Açıklama */
+.post-caption {
+  padding: 2px 14px 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.post-caption .username { font-weight: 700; margin-right: 4px; }
+
+.hashtag { color: var(--accent); }
+.mention { color: var(--accent); }
+.emoji-inline { font-size: 15px; }
+
+/* Yorum */
+.post-comments-preview {
+  padding: 2px 14px 4px;
+  font-size: 12.5px;
+  color: var(--sub);
+  cursor: default;
+}
+
+.comment-row {
+  margin-bottom: 3px;
+  font-size: 12.5px;
+}
+
+.comment-row .c-user { font-weight: 700; color: var(--text); margin-right: 4px; }
+
+/* Zaman */
+.post-timestamp {
+  padding: 2px 14px 12px;
+  font-size: 10.5px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Hikaye öncesi bölüm */
+.stories-bar {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--app-border);
+  background: #fff;
+  scrollbar-width: none;
+}
+
+.story-item { text-align: center; flex-shrink: 0; }
+
+.story-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 4px;
+  border: 2.5px solid transparent;
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  padding: 2px;
+}
+
+.story-avatar.has-story {
+  background: #fff;
+  box-shadow: 0 0 0 2px transparent, 0 0 0 2.5px transparent;
+  position: relative;
+}
+
+.story-avatar.has-story::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fcb045, #fd1d1d, #833ab4);
+  z-index: -1;
+}
+
+.story-name { font-size: 10px; color: var(--sub); max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── SAĞ PANEL ─────────────────────────────────────────── */
+.right-panel { display: flex; flex-direction: column; gap: 18px; }
+
+.panel-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.panel-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Duygu analizi kutusu */
+.emotion-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.emotion-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.emotion-label { flex: 1; }
+
+.emotion-bar-wrap {
+  width: 80px; height: 6px;
+  background: #f0eeea;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.emotion-bar {
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* Görev kutusu */
+.task-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.task-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Yazı alanları */
+.write-area {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #aaa;
+  min-height: 72px;
+  line-height: 1.6;
+  margin-top: 8px;
+  font-family: 'DM Sans', sans-serif;
+  background: #fafaf8;
+}
+
+.write-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--sub);
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+/* İpuçları */
+.tip-box {
+  background: #fffbf0;
+  border: 1.5px solid #f0d080;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6b5500;
+}
+
+.tip-box strong { display: block; margin-bottom: 4px; }
+
+/* Rubrik */
+.rubric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.rubric-row:last-child { border-bottom: none; }
+.rubric-check {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Print */
+@media print {
+  body { background: #fff; padding: 0; }
+  .layout { grid-template-columns: 1fr 300px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SAYFA BAŞLIĞI -->
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Dijital Beşeri Bilimler — Duygu Analizi Etkinliği</h1>
+    <h2>Çalışma Kağıdı 1<br>Sosyal Medya Akışı</h2>
+  </div>
+  <div class="page-header-right">
+    <div class="role-badge">👩‍🏫 Rehber Öğretmen Rolü</div>
+  </div>
+</div>
+
+<!-- ANA DÜZEN -->
+<div class="layout">
+
+  <!-- SOSYAl MEDYA UYGULAMASI -->
+  <div class="app-frame">
+
+    <!-- Üst bar -->
+    <div class="app-topbar">
+      <div class="app-logo">Lümen</div>
+      <div class="app-topbar-icons">
+        <span>🔔</span>
+        <span style="position:relative; display:inline-block;">✉️<span style="position:absolute;top:-4px;right:-5px;width:10px;height:10px;background:#ed4956;border-radius:50%;border:1.5px solid #fff;display:block;"></span></span>
+      </div>
+    </div>
+
+    <!-- Profil -->
+    <div class="profile-section">
+      <div class="profile-top">
+        <div class="avatar-wrap">
+          <div class="avatar">🧑</div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat"><span class="stat-num">47</span><span class="stat-lbl">Gönderi</span></div>
+          <div class="stat"><span class="stat-num">312</span><span class="stat-lbl">Takipçi</span></div>
+          <div class="stat"><span class="stat-num">289</span><span class="stat-lbl">Takip</span></div>
+        </div>
+      </div>
+      <div class="profile-name">Mert Demir</div>
+      <div class="profile-handle">@mertdemir.okul</div>
+      <div class="profile-bio">
+        10-B 📚 | Tarih seviyorum ama sınavlar sevilemiyor 😔<br>
+        "Denemeye devam et" — herkes böyle diyor 🙃
+      </div>
+      <button class="profile-btn">Mesaj Gönder</button>
+    </div>
+
+    <!-- Foto grid -->
+    <div class="photo-grid">
+      <div class="photo-thumb mood1">📖<div class="photo-thumb-label">ders notu</div></div>
+      <div class="photo-thumb mood5">😓<div class="photo-thumb-label">3 hafta önce</div></div>
+      <div class="photo-thumb mood2">📊<div class="photo-thumb-label">not ortalaması</div></div>
+      <div class="photo-thumb mood4">🌙<div class="photo-thumb-label">gece çalışma</div></div>
+      <div class="photo-thumb mood3">✏️<div class="photo-thumb-label">deneme sınavı</div></div>
+      <div class="photo-thumb mood6">😶<div class="photo-thumb-label">sınav günü</div></div>
+    </div>
+
+    <!-- Sekme bar -->
+    <div class="tab-bar">
+      <div class="tab-item active">⊞</div>
+      <div class="tab-item">☰</div>
+      <div class="tab-item">🏷</div>
+    </div>
+
+    <!-- Hikayeler -->
+    <div class="stories-bar">
+      <div class="story-item">
+        <div class="story-avatar" style="background:#f0eeea; font-size:22px;">🧑</div>
+        <div class="story-name">Sen</div>
+      </div>
+      <div class="story-item">
+        <div class="story-avatar has-story" style="background:#f0eeea;">😴</div>
+        <div class="story-name">mert</div>
+      </div>
+      <div class="story-item">
+        <div class="story-avatar has-story" style="background:#e8f4f8;">📚</div>
+        <div class="story-name">ayse.k</div>
+      </div>
+      <div class="story-item">
+        <div class="story-avatar has-story" style="background:#fef0f0;">🎮</div>
+        <div class="story-name">can.tr</div>
+      </div>
+      <div class="story-item">
+        <div class="story-avatar has-story" style="background:#f0f8e8;">⚽</div>
+        <div class="story-name">emre09</div>
+      </div>
+    </div>
+
+    <!-- FEED ─────────────────────────── -->
+
+    <!-- GÖNDERI 1 — Sınav sonucu -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">🧑</div>
+        <div class="post-meta">
+          <div class="post-username">mertdemir.okul</div>
+          <div class="post-time">2 saat önce</div>
+        </div>
+        <div class="post-more">···</div>
+      </div>
+
+      <div class="post-image img1">
+        <div class="note-paper">
+          <div class="note-paper-lines">
+            Matematik Sınavı<br>
+            ─────────────<br>
+            <span style="font-size:22px; color:#c0392b; font-weight:bold;">48 / 100</span><br>
+            <br>
+            <span style="font-size:11px; color:#888;">3 hafta boyunca her gece çalıştım.</span>
+          </div>
+        </div>
+        <div class="post-image-text">[sınav kâğıdı fotoğrafı]</div>
+      </div>
+
+      <div class="post-actions">
+        <span class="action-btn">❤️ <span class="action-count">12</span></span>
+        <span class="action-btn">💬 <span class="action-count">5</span></span>
+        <span class="action-btn">🔗</span>
+        <span style="margin-left:auto">🔖</span>
+      </div>
+      <div class="post-likes">12 kişi beğendi</div>
+      <div class="post-caption">
+        <span class="username">mertdemir.okul</span>
+        yine aynı sonuç 😶 3 haftadır her gece 23:00'a kadar çalıştım.
+        her soruyu tek tek çözdüm. ama bir türlü olmuyor.
+        belki matematik benim için değil 😔
+        <span class="hashtag">#sınav #matematik #çabalamak</span>
+      </div>
+      <div class="post-comments-preview">
+        <div class="comment-row"><span class="c-user">ayse.karaca</span> geçer inşallah 🙏</div>
+        <div class="comment-row"><span class="c-user">emre_09</span> kardeşim sen en çok çalışan sensin ya 💪</div>
+        <div class="comment-row"><span class="c-user">fatma.y</span> kanka hocaya sor neden düşük aldığını</div>
+      </div>
+      <div class="post-timestamp">2 saat önce · Pazartesi</div>
+    </div>
+
+    <!-- GÖNDERI 2 — Gece çalışma -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">🧑</div>
+        <div class="post-meta">
+          <div class="post-username">mertdemir.okul</div>
+          <div class="post-time">3 gün önce</div>
+        </div>
+        <div class="post-more">···</div>
+      </div>
+
+      <div class="post-image img2" style="flex-direction:row; gap:16px; min-height:160px; padding:20px;">
+        <span style="font-size:52px;">🌙</span>
+        <div style="font-size:13px; color:#666; line-height:1.8;">
+          <strong style="font-size:15px; color:#333; display:block; margin-bottom:6px;">23:47</strong>
+          Tarih ödevi ✓<br>
+          Biyoloji konu tekrar ✓<br>
+          Matematik alıştırma ✓<br>
+          <span style="color:#e67e22;">Fen denemesi ← şimdi</span>
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <span class="action-btn">❤️ <span class="action-count">31</span></span>
+        <span class="action-btn">💬 <span class="action-count">8</span></span>
+        <span class="action-btn">🔗</span>
+        <span style="margin-left:auto">🔖</span>
+      </div>
+      <div class="post-likes">31 kişi beğendi</div>
+      <div class="post-caption">
+        <span class="username">mertdemir.okul</span>
+        gece 23:47 🌙 hâlâ çalışıyorum. yarın fen sınavı var.
+        umarım bu sefer olur 🤞 çünkü bir daha böyle bir gecemi harcayamam
+        <span class="hashtag">#geceyarısı #çalışma #umut</span>
+      </div>
+      <div class="post-comments-preview">
+        <div class="comment-row"><span class="c-user">can.tr</span> kanka yat artık 😂</div>
+        <div class="comment-row"><span class="c-user">zeynep_d</span> kardeşim sen hiç uyumuyor musun 😲</div>
+        <div class="comment-row"><span class="c-user">ogretmenmehmet</span> Mert bu çabayı görüyorum 👏</div>
+      </div>
+      <div class="post-timestamp">3 gün önce · Cuma</div>
+    </div>
+
+    <!-- GÖNDERI 3 — İç ses / metin paylaşımı -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">🧑</div>
+        <div class="post-meta">
+          <div class="post-username">mertdemir.okul</div>
+          <div class="post-time">1 hafta önce</div>
+        </div>
+        <div class="post-more">···</div>
+      </div>
+
+      <div class="post-image img3" style="min-height:190px;">
+        <div style="
+          background: #1a1a2e;
+          color: #e0e0ff;
+          border-radius: 12px;
+          padding: 22px 24px;
+          width: 88%;
+          font-size: 15px;
+          line-height: 1.8;
+          text-align: center;
+          font-style: italic;
+        ">
+          "Herkes 'çalışırsan olur' diyor.<br>
+          Ben çalışıyorum ama olmuyor.<br>
+          O zaman sorun nerede? 🤔"
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <span class="action-btn">❤️ <span class="action-count">87</span></span>
+        <span class="action-btn">💬 <span class="action-count">22</span></span>
+        <span class="action-btn">🔗</span>
+        <span style="margin-left:auto">🔖</span>
+      </div>
+      <div class="post-likes">87 kişi beğendi</div>
+      <div class="post-caption">
+        <span class="username">mertdemir.okul</span>
+        bugün öğretmenim "daha çok çalışman lazım" dedi. ama ben zaten elimden geleni yapıyorum 😶
+        belki de ben sadece zeki değilim. bilmiyorum artık.
+        <span class="hashtag">#düşünceler #okul #anlayamıyorum</span>
+      </div>
+      <div class="post-comments-preview">
+        <div class="comment-row"><span class="c-user">burak.m</span> kanka bunu çok hissettim 💔</div>
+        <div class="comment-row"><span class="c-user">ayse.karaca</span> sen zekisin ya ne diyorsun 😤</div>
+        <span style="color:#aaa; font-size:12px;">22 yorumun tamamını gör</span>
+      </div>
+      <div class="post-timestamp">1 hafta önce · Salı</div>
+    </div>
+
+    <!-- GÖNDERI 4 — Arkadaş karşılaştırması -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">🧑</div>
+        <div class="post-meta">
+          <div class="post-username">mertdemir.okul</div>
+          <div class="post-time">2 hafta önce</div>
+        </div>
+        <div class="post-more">···</div>
+      </div>
+
+      <div class="post-image img4" style="min-height:160px; gap:6px;">
+        <span style="font-size:44px;">📊</span>
+        <div style="display:flex; gap:32px; font-size:13px; text-align:center;">
+          <div>
+            <div style="font-size:22px; font-weight:700; color:#c0392b;">58</div>
+            <div style="color:#888;">ben</div>
+          </div>
+          <div style="font-size:22px; color:#ccc; align-self:center;">vs</div>
+          <div>
+            <div style="font-size:22px; font-weight:700; color:#27ae60;">94</div>
+            <div style="color:#888;">sınıf ort.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <span class="action-btn">❤️ <span class="action-count">19</span></span>
+        <span class="action-btn">💬 <span class="action-count">11</span></span>
+        <span class="action-btn">🔗</span>
+        <span style="margin-left:auto">🔖</span>
+      </div>
+      <div class="post-likes">19 kişi beğendi</div>
+      <div class="post-caption">
+        <span class="username">mertdemir.okul</span>
+        sınıf ortalaması 94. ben 58 aldım 😶 aynı dersi, aynı öğretmenle aldık.
+        neden böyle oluyor anlamıyorum. yoruldum gerçekten.
+        <span class="hashtag">#not #fark #nedenolmuyor</span>
+      </div>
+      <div class="post-comments-preview">
+        <div class="comment-row"><span class="c-user">kaan.b</span> kardeşim çok üzüldüm 😔</div>
+        <div class="comment-row"><span class="c-user">zeynep_d</span> bro rehber hocayla konuşsana</div>
+        <div class="comment-row"><span class="c-user">fatma.y</span> sen yaparsın Mert vazgeçme 💪</div>
+      </div>
+      <div class="post-timestamp">2 hafta önce · Perşembe</div>
+    </div>
+
+    <!-- GÖNDERI 5 — Umut / motivasyon arayışı -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">🧑</div>
+        <div class="post-meta">
+          <div class="post-username">mertdemir.okul</div>
+          <div class="post-time">3 hafta önce</div>
+        </div>
+        <div class="post-more">···</div>
+      </div>
+
+      <div class="post-image img5" style="min-height:150px;">
+        <span style="font-size:52px;">🌱</span>
+        <div style="font-size:13px; color:#555; text-align:center; max-width:200px; line-height:1.6;">
+          Belki bu dönem daha iyi olur.<br>
+          Yeni bir başlangıç. 🤞
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <span class="action-btn">❤️ <span class="action-count">64</span></span>
+        <span class="action-btn">💬 <span class="action-count">14</span></span>
+        <span class="action-btn">🔗</span>
+        <span style="margin-left:auto">🔖</span>
+      </div>
+      <div class="post-likes">64 kişi beğendi</div>
+      <div class="post-caption">
+        <span class="username">mertdemir.okul</span>
+        yeni dönem yeni başlangıç 🌱 bu sefer farklı çalışma yöntemleri deneyeceğim.
+        belki de yöntem sorunuydu, ben değil 🤔 göreceğiz...
+        <span class="hashtag">#yenidönem #umut #denemeyeDevam</span>
+      </div>
+      <div class="post-comments-preview">
+        <div class="comment-row"><span class="c-user">emre_09</span> evet kanka tam olarak 🔥</div>
+        <div class="comment-row"><span class="c-user">ayse.karaca</span> bu pozitif enerji 💚</div>
+      </div>
+      <div class="post-timestamp">3 hafta önce · Pazartesi</div>
+    </div>
+
+  </div><!-- /app-frame -->
+
+  <!-- SAĞ PANEL -->
+  <div class="right-panel">
+
+    <!-- Görev -->
+    <div class="panel-card">
+      <h3>📋 Göreviniz</h3>
+      <div class="task-item">
+        <div class="task-num">1</div>
+        <div>Mert'in paylaşımlarını bir <strong>rehber öğretmen</strong> gözüyle okuyun. Hangi duygular öne çıkıyor?</div>
+      </div>
+      <div class="task-item">
+        <div class="task-num">2</div>
+        <div>Her paylaşımda kullandığı <strong>kelimeler, emojiler ve görseller</strong> hakkında ne düşünüyorsunuz?</div>
+      </div>
+      <div class="task-item">
+        <div class="task-num">3</div>
+        <div>Mert'e sosyal medya üzerinden ulaşmak için bir <strong>mesaj veya gönderi</strong> tasarlayın.</div>
+      </div>
+    </div>
+
+    <!-- Duygu analizi -->
+    <div class="panel-card">
+      <h3>🎭 Duygu İzleme Çizelgesi</h3>
+      <p style="font-size:12px; color:var(--sub); margin-bottom:12px;">Her paylaşım için fark ettiğiniz duyguyu işaretleyin.</p>
+
+      <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--sub); margin-bottom:8px;">Gönderi 1</div>
+      <div class="emotion-row"><div class="emotion-dot" style="background:#e74c3c;"></div><span class="emotion-label">Hayal kırıklığı</span><div class="emotion-bar-wrap"><div class="emotion-bar" style="width:0%; background:#e74c3c;"></div></div><span style="font-size:11px; color:var(--sub);">/ 5</span></div>
+      <div class="emotion-row"><div class="emotion-dot" style="background:#3498db;"></div><span class="emotion-label">Karamsarlık</span><div class="emotion-bar-wrap"><div class="emotion-bar" style="width:0%; background:#3498db;"></div></div><span style="font-size:11px; color:var(--sub);">/ 5</span></div>
+      <div class="emotion-row"><div class="emotion-dot" style="background:#f39c12;"></div><span class="emotion-label">Çaresizlik</span><div class="emotion-bar-wrap"><div class="emotion-bar" style="width:0%; background:#f39c12;"></div></div><span style="font-size:11px; color:var(--sub);">/ 5</span></div>
+      <div class="emotion-row"><div class="emotion-dot" style="background:#27ae60;"></div><span class="emotion-label">Israr / Azim</span><div class="emotion-bar-wrap"><div class="emotion-bar" style="width:0%; background:#27ae60;"></div></div><span style="font-size:11px; color:var(--sub);">/ 5</span></div>
+
+      <div class="write-label">Notlarınız (1. gönderi)</div>
+      <div class="write-area" style="min-height:120px;">Hangi kelime veya emoji dikkatinizi çekti? Neden?</div>
+
+      <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--sub); margin:14px 0 8px;">Genel Değerlendirme</div>
+      <div class="write-area" style="min-height:140px;">Mert'in genel ruh halini nasıl tanımlarsınız? Hangi paylaşım sizi en çok düşündürdü?</div>
+    </div>
+
+    <!-- İpuçları -->
+    <div class="tip-box">
+      <strong>💡 Rehber Öğretmen Olarak Dikkat Et:</strong>
+      Mert'in gerçekten çaba gösterdiği ama sonuç alamadığı görünüyor.
+      Mesajınızda <em>yargılamaktan kaçının</em>, onu dinlediğinizi hissettirin
+      ve somut bir adım önerin.
+    </div>
+
+    <!-- Tasarım alanı -->
+    <div class="panel-card">
+      <h3>✏️ Mesajınızı Tasarlayın</h3>
+      <p style="font-size:12px; color:var(--sub); margin-bottom:10px;">
+        Mert'e sosyal medya üzerinden ulaşacak bir <strong>yorum veya doğrudan mesaj</strong> yazın. Hangi tonu kullanacaksınız? Hangi emojiyi ekleyeceksiniz?
+      </p>
+
+      <div class="write-label">Mesaj Metni</div>
+      <div class="write-area" style="min-height:140px; border-color:#c8d8f8; background:#f8faff;">Rehber öğretmen olarak Mert'e yazacağınız mesaj...</div>
+
+      <div class="write-label">Neden bu tonu seçtiniz?</div>
+      <div class="write-area" style="min-height:120px;">Kullandığınız dili, kelime seçimlerinizi ve emoji tercihlerinizi ayrıntılı açıklayın...</div>
+
+      <div class="write-label">Hangi duyguya hitap etmek istediniz?</div>
+      <div class="write-area" style="min-height:120px;">Mert'te hangi duyguyu fark ettiniz ve mesajınızla buna nasıl yanıt vermeye çalıştınız?</div>
+    </div>
+
+  </div><!-- /right-panel -->
+</div><!-- /layout -->
+
+</body>
+</html>

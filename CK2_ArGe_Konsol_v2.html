@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çalışma Kağıdı 2 — Ar-Ge Rolü</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:          #eef1f7;
+  --bg2:         #e4e8f2;
+  --card:        #ffffff;
+  --card2:       #f6f8fc;
+  --border:      #cdd3e0;
+  --border2:     #bbc3d4;
+  --text:        #161b2e;
+  --sub:         #6b7491;
+  --accent:      #3a5bd9;
+  --accent-r:    #e02d2d;
+  --accent-g:    #1da462;
+  --star:        #e8a020;
+  --panel-bg:    #f9fafd;
+  --panel-border:#d0d6e8;
+  --tip-bg:      #f0f4ff;
+  --tip-border:  #c0ccf0;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 28px 20px;
+}
+
+/* ── SAYFA BAŞLIĞI ── */
+.page-header {
+  max-width: 1050px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--text);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* ── ANA DÜZEN ── */
+.layout {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 335px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* ── ALIŞVERİŞ SİTESİ ── */
+.shop-frame {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 6px 32px rgba(22,27,46,0.10);
+}
+
+/* Site Header */
+.site-header {
+  background: #161b2e;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  gap: 18px;
+}
+
+.site-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.site-logo span { color: #6b9fff; }
+
+.site-nav {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #8899bb;
+}
+.site-nav a { color: #8899bb; text-decoration: none; }
+
+.site-search {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  background: #222840;
+  border: 1px solid #2e3660;
+  border-radius: 6px;
+  padding: 6px 12px;
+  gap: 6px;
+  font-size: 12px;
+  color: #556;
+  width: 170px;
+}
+
+.header-icons {
+  display: flex;
+  gap: 14px;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+/* Promosyon bar */
+.promo-bar {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 7px;
+  letter-spacing: 0.3px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  padding: 10px 20px;
+  font-size: 11.5px;
+  color: var(--sub);
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+}
+.breadcrumb a { color: var(--sub); text-decoration: none; }
+.breadcrumb strong { color: var(--text); }
+
+/* ── ÜRÜN ── */
+.product-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.product-gallery {
+  padding: 18px;
+  border-right: 1px solid var(--border);
+  background: var(--card2);
+}
+
+.main-image {
+  width: 100%;
+  aspect-ratio: 1 / 0.85;
+  background: linear-gradient(145deg, #1a1f3a 0%, #222d55 45%, #1a3a6a 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 88px;
+  margin-bottom: 10px;
+  position: relative;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.main-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 40%, rgba(107,159,255,0.18) 0%, transparent 65%);
+}
+
+.img-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--accent-r);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.img-new {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--accent-g);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.thumb-row { display: flex; gap: 8px; }
+.thumb {
+  flex: 1; aspect-ratio: 1;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  border: 2px solid transparent;
+  cursor: default;
+}
+.thumb.t1 { background: linear-gradient(135deg,#1a1f3a,#2e3a70); }
+.thumb.t2 { background: linear-gradient(135deg,#2a1a1a,#6a2020); }
+.thumb.t3 { background: linear-gradient(135deg,#f5f5f5,#e0e0e0); }
+.thumb.t4 { background: linear-gradient(135deg,#1a2a1a,#204020); }
+.thumb.active { border-color: var(--text); }
+
+.product-info {
+  padding: 18px;
+  background: var(--card);
+}
+
+.prod-brand {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--sub);
+  margin-bottom: 5px;
+}
+
+.prod-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  flex-wrap: wrap;
+}
+.stars { color: var(--star); font-size: 13px; }
+.rating-score { font-weight: 700; font-size: 13.5px; }
+.rating-n { font-size: 12px; color: var(--sub); }
+.v-badge { font-size: 10px; background: #e8f5e9; color: #2e7d32; padding: 2px 7px; border-radius: 10px; font-weight: 600; }
+
+.price-row { margin-bottom: 12px; }
+.price-now {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+.price-old { font-size: 14px; color: #bbb; text-decoration: line-through; margin-left: 7px; }
+.price-off { font-size: 12px; color: var(--accent-r); font-weight: 700; margin-left: 5px; }
+
+.interest-bar {
+  background: #fff8f0;
+  border: 1px solid #f0d4b0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 13px;
+  font-size: 12px;
+  color: #7a4010;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.interest-n { font-weight: 700; color: #d35400; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+.feat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text);
+  background: var(--card2);
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+.feat-icon { font-size: 14px; }
+
+/* Renk */
+.color-section { margin-bottom: 13px; }
+.size-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--sub);
+  margin-bottom: 8px;
+}
+.color-dots { display: flex; gap: 8px; }
+.cdot {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid transparent; cursor: default;
+}
+.cdot.sel { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Butonlar */
+.btn-primary {
+  width: 100%; padding: 12px;
+  background: var(--text); color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 13.5px; font-weight: 600;
+  cursor: default; margin-bottom: 7px;
+  letter-spacing: 0.3px;
+}
+.btn-secondary {
+  width: 100%; padding: 10px;
+  background: var(--card); color: var(--text);
+  border: 2px solid var(--border2); border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  cursor: default;
+}
+
+.delivery-info {
+  margin-top: 11px;
+  font-size: 11.5px;
+  color: var(--sub);
+  line-height: 1.9;
+}
+.delivery-info strong { color: var(--accent-g); }
+
+/* Uyumluluk */
+.compat-bar {
+  margin-top: 12px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.compat-tag {
+  background: #fff;
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── YORUMLAR ── */
+.reviews-section { padding: 20px; }
+
+.reviews-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.reviews-summary {
+  display: flex;
+  gap: 18px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.sum-big { text-align: center; flex-shrink: 0; }
+.sum-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+.sum-stars { color: var(--star); font-size: 15px; margin: 4px 0; }
+.sum-total { font-size: 11px; color: var(--sub); }
+.sum-bars { flex: 1; }
+.brow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  color: var(--sub);
+}
+.btrack { flex: 1; height: 6px; background: #d8dff0; border-radius: 3px; overflow: hidden; }
+.bfill { height: 100%; border-radius: 3px; background: var(--star); }
+.bcnt { color: var(--sub); width: 28px; text-align: right; font-size: 11px; }
+
+.filter-chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chip {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1.5px solid var(--border2);
+  color: var(--sub);
+  cursor: default;
+  background: #fff;
+}
+.chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* Yorum kartı */
+.rev-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: var(--card);
+}
+
+.rev-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.rev-left { display: flex; align-items: center; gap: 10px; }
+
+.rev-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.rev-name { font-weight: 700; font-size: 13px; color: var(--text); }
+.rev-meta { font-size: 11px; color: var(--sub); }
+.rev-stars { color: var(--star); font-size: 13px; }
+
+.rev-badge {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.b-ver { background: #e8f5e9; color: #2e7d32; }
+.b-top { background: #fff3e0; color: #bf360c; }
+.b-new { background: #e3f2fd; color: #1565c0; }
+
+.rev-title {
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.rev-text {
+  font-size: 13px;
+  color: #3a3f55;
+  line-height: 1.70;
+  margin-bottom: 10px;
+}
+
+.rev-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.rtag {
+  background: var(--bg2);
+  color: var(--sub);
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.rev-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--sub);
+}
+.hlp-btn {
+  display: flex; align-items: center; gap: 4px;
+  border: 1px solid var(--border2); border-radius: 6px;
+  padding: 3px 9px; font-size: 11.5px; color: var(--sub);
+  cursor: default; background: #fff;
+}
+.rev-date { margin-left: auto; font-size: 11px; color: #bbb; }
+
+/* Site footer */
+.site-footer-bar {
+  background: var(--card2);
+  border-top: 1px solid var(--border);
+  padding: 11px 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--sub);
+}
+
+/* ── SAĞ PANEL ── */
+.right-panel { display: flex; flex-direction: column; gap: 16px; }
+
+.panel-card {
+  background: var(--panel-bg);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 11px;
+  padding: 16px 18px;
+}
+
+.panel-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #2a2f45;
+}
+
+.task-num {
+  width: 21px; height: 21px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Çizelge */
+.sent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+.sent-label { flex: 1; }
+.sent-dots { display: flex; gap: 4px; }
+.sdot {
+  width: 17px; height: 17px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border2);
+  background: #fff;
+}
+
+/* Yazı alanları */
+.wlabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--sub);
+  margin-top: 13px;
+  margin-bottom: 5px;
+}
+
+.warea {
+  border: 1.5px solid var(--border2);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #aaa;
+  line-height: 1.6;
+  background: #fff;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  width: 100%;
+}
+.warea.h90  { min-height: 90px; }
+.warea.h120 { min-height: 120px; }
+.warea.h140 { min-height: 140px; }
+.warea.h160 { min-height: 160px; }
+
+/* İpucu */
+.tip-box {
+  background: var(--tip-bg);
+  border: 1.5px solid var(--tip-border);
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #2a3560;
+}
+.tip-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .shop-frame { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<!-- BAŞLIK -->
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Dijital Beşeri Bilimler — Duygu Analizi Etkinliği</div>
+    <div class="page-title">Çalışma Kağıdı 2 — Alışveriş Sitesi Yorumları</div>
+  </div>
+  <div class="role-badge">🔬 Ar-Ge Çalışanı Rolü</div>
+</div>
+
+<div class="layout">
+
+<!-- ALIŞVERİŞ SİTESİ -->
+<div class="shop-frame">
+
+  <div class="site-header">
+    <div class="site-logo">PIXEL<span>STORE</span></div>
+    <nav class="site-nav">
+      <a href="#">Kontrolör</a>
+      <a href="#">Kulaklık</a>
+      <a href="#">Aksesuarlar</a>
+      <a href="#">PC & Konsol</a>
+      <a href="#">Fırsatlar</a>
+    </nav>
+    <div class="site-search">🔍 Ürün, marka ara...</div>
+    <div class="header-icons">
+      <span>🔔</span>
+      <span style="position:relative;">🛒<span style="position:absolute;top:-4px;right:-5px;width:10px;height:10px;background:#6b9fff;border-radius:50%;border:1.5px solid #161b2e;display:block;font-size:7px;color:#161b2e;text-align:center;line-height:10px;">3</span></span>
+      <span>👤</span>
+    </div>
+  </div>
+
+  <div class="promo-bar">🎮 300 ₺ üzeri siparişlerde ücretsiz kargo + kargo takip kodu hediye!</div>
+
+  <div class="breadcrumb">
+    <a href="#">Ana Sayfa</a> › <a href="#">Kontrolör & Aksesuar</a> › <a href="#">Pro Kontrolör</a> › <strong>NexPlay Pro Elite Kontrolör — Özel Baskı</strong>
+  </div>
+
+  <!-- ÜRÜN -->
+  <div class="product-section">
+    <div class="product-gallery">
+      <div class="main-image">
+        🎮
+        <div class="img-badge">%24 İNDİRİM</div>
+        <div class="img-new">LİMİTED</div>
+      </div>
+      <div class="thumb-row">
+        <div class="thumb t1 active">🎮</div>
+        <div class="thumb t2">🎮</div>
+        <div class="thumb t3">🎮</div>
+        <div class="thumb t4">🎮</div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <div class="prod-brand">NexPlay</div>
+      <div class="prod-name">Pro Elite Kontrolör<br>Özel Baskı — Hall Effect</div>
+
+      <div class="rating-row">
+        <span class="stars">★★★★☆</span>
+        <span class="rating-score">4.0</span>
+        <span class="rating-n">(2.156 değerlendirme)</span>
+        <span class="v-badge">✓ Onaylı</span>
+      </div>
+
+      <div class="price-row">
+        <span class="price-now">1.649 ₺</span>
+        <span class="price-old">2.170 ₺</span>
+        <span class="price-off">-521 ₺</span>
+      </div>
+
+      <div class="interest-bar">
+        🔥 <span class="interest-n">3.412 kişi</span> bu ürünü inceliyor · Son 24 saatte <strong>178 satış</strong>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat"><span class="feat-icon">🧲</span> Hall Effect Analog</div>
+        <div class="feat"><span class="feat-icon">📳</span> Haptik Titreşim</div>
+        <div class="feat"><span class="feat-icon">⚡</span> 2.4GHz Kablosuz</div>
+        <div class="feat"><span class="feat-icon">🔋</span> 30 Saat Pil</div>
+        <div class="feat"><span class="feat-icon">🎯</span> Ayarlanabilir Tetik</div>
+        <div class="feat"><span class="feat-icon">🔌</span> USB-C Şarj</div>
+      </div>
+
+      <div class="color-section">
+        <div class="size-label">Renk: Gece Siyahı / Mavi Işıltı</div>
+        <div class="color-dots">
+          <div class="cdot sel" style="background:#161b2e;"></div>
+          <div class="cdot" style="background:#8b1a1a;"></div>
+          <div class="cdot" style="background:#f0f0f0; border-color:#ccc;"></div>
+          <div class="cdot" style="background:#1a4a1a;"></div>
+        </div>
+      </div>
+
+      <div class="compat-bar">
+        🕹️ Uyumluluk:
+        <span class="compat-tag">PS5</span>
+        <span class="compat-tag">PS4</span>
+        <span class="compat-tag">PC</span>
+        <span class="compat-tag">Android</span>
+        <span class="compat-tag">iOS</span>
+      </div>
+
+      <div style="margin-top:13px;">
+        <button class="btn-primary">🛒 Sepete Ekle</button>
+        <button class="btn-secondary">♡ Favorilere Ekle</button>
+      </div>
+
+      <div class="delivery-info">
+        🚚 <strong>Yarın kargoda</strong> — 16:00'a kadar sipariş ver<br>
+        🔄 14 gün içinde ücretsiz iade<br>
+        🛡️ 2 yıl NexPlay resmi garantisi
+      </div>
+    </div>
+  </div>
+
+  <!-- YORUMLAR -->
+  <div class="reviews-section">
+    <div class="reviews-title">Müşteri Yorumları</div>
+
+    <div class="reviews-summary">
+      <div class="sum-big">
+        <div class="sum-score">4.0</div>
+        <div class="sum-stars">★★★★☆</div>
+        <div class="sum-total">2.156 yorum</div>
+      </div>
+      <div class="sum-bars">
+        <div class="brow"><span>5★</span><div class="btrack"><div class="bfill" style="width:44%;"></div></div><span class="bcnt">949</span></div>
+        <div class="brow"><span>4★</span><div class="btrack"><div class="bfill" style="width:22%;"></div></div><span class="bcnt">474</span></div>
+        <div class="brow"><span>3★</span><div class="btrack"><div class="bfill" style="width:15%;"></div></div><span class="bcnt">323</span></div>
+        <div class="brow"><span>2★</span><div class="btrack"><div class="bfill" style="width:11%;"></div></div><span class="bcnt">237</span></div>
+        <div class="brow"><span>1★</span><div class="btrack"><div class="bfill" style="width:8%;"></div></div><span class="bcnt">173</span></div>
+      </div>
+    </div>
+
+    <div class="filter-chips">
+      <div class="chip active">Tümü (2.156)</div>
+      <div class="chip">5 Yıldız</div>
+      <div class="chip">Tetik Hissi</div>
+      <div class="chip">Pil Ömrü</div>
+      <div class="chip">Bağlantı</div>
+      <div class="chip">Ergonomi</div>
+      <div class="chip">Dayanıklılık</div>
+    </div>
+
+    <!-- YORUM 1 — 5★ genel memnun, kablo kalitesi eleştirisi -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#3a5bd9,#2040a0);">EK</div>
+          <div>
+            <div class="rev-name">Efe K.</div>
+            <div class="rev-meta">17 yaşında · Kadıköy, İstanbul · 28 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★★★</div>
+          <span class="rev-badge b-top">🏆 Top Yorumcu</span>
+        </div>
+      </div>
+      <div class="rev-title">Genel olarak çok memnunum, analog hassasiyeti gerçekten iyi 👍</div>
+      <div class="rev-text">
+        Yaklaşık 2 aydır kullanıyorum. Ergonomisi rahat, uzun süre tutunca el yorulmuyor. Hall Effect analog çubuklar daha önceki kontrolörümle kıyaslandığında belirgin şekilde daha hassas, bu fark oyunda hissediliyor. Titreşim geri bildirimi de hoş, oyuna göre değişiyor. Kutudaki USB-C kablosu ise kalitesiz, birkaç haftada hasarlandı. Ayrıca şarj yavaş, 2 saatlik şarj için beklemeniz gerekiyor. Bunları saymazsak fiyatına değer bir ürün.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Analog Hassasiyeti</span><span class="rtag">✓ Ergonomi</span><span class="rtag">✓ Titreşim</span><span class="rtag">⚠️ Kutu Kablosu</span><span class="rtag">⚠️ Şarj Süresi</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (58)</div>
+        <div class="hlp-btn">👎 Hayır (4)</div>
+        <span class="rev-date">10 Mart 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 2 — 4★ kablosuz bağlantı sorunu -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#8e44ad,#6c3483);">SY</div>
+          <div>
+            <div class="rev-name">Sude Y.</div>
+            <div class="rev-meta">16 yaşında · Çankaya, Ankara · 11 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★★☆</div>
+          <span class="rev-badge b-ver">✓ Satın Aldı</span>
+        </div>
+      </div>
+      <div class="rev-title">Tasarımı beğendim, ama kablosuz bağlantı zaman zaman sorun çıkarıyor</div>
+      <div class="rev-text">
+        Renk seçenekleri güzel, mavi LED görünümü hoş. Genel kullanımda rahat, tuş düzeni mantıklı yerleştirilmiş. Oyun sırasında bağlantı zaman zaman 1-2 saniye kopuyor; hızlı tempolu oyunlarda bu rahatsız edici olabiliyor. Alıcının konuma duyarlı olduğunu sonradan fark ettim, masanın arkasına koyunca sorun azaldı. Yine de bu fiyat için bağlantı daha stabil olmalı. Kutuda firmware güncelleme rehberi de yok, bu bilgiyi internetten bulmak zorunda kaldım.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Tasarım</span><span class="rtag">✓ Tuş Düzeni</span><span class="rtag">⚠️ Kablosuz Kararlılığı</span><span class="rtag">⚠️ Rehber Eksikliği</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (41)</div>
+        <div class="hlp-btn">👎 Hayır (5)</div>
+        <span class="rev-date">22 Mart 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 3 — 4★ pil ömrü yanıltıcı -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#27ae60,#1a7a40);">BA</div>
+          <div>
+            <div class="rev-name">Baran A.</div>
+            <div class="rev-meta">18 yaşında · Bornova, İzmir · 44 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★★☆</div>
+          <span class="rev-badge b-top">🏆 Top Yorumcu</span>
+        </div>
+      </div>
+      <div class="rev-title">Tetik hissi iyi, pil ömrü ise kutuda yazandan az çıkıyor</div>
+      <div class="rev-text">
+        Tetik hassasiyeti ve analog duyarlılığı tatmin edici, özellikle nişan gerektiren oyunlarda fark hissediyorsunuz. Haptik titreşim de yüzeysel değil, farklı aksiyonlarda değişiyor. Olumsuz tarafı: kutuda "30 saat" yazıyor ama titreşim ve LED açıkken gerçekte 18-20 saate düşüyor. Bu bilginin ürün sayfasında daha net belirtilmesi gerekiyor. Şarj süresi de uzun, yaklaşık 2,5-3 saat. Bunlar beklentimi biraz düşürdü ama genel olarak memnunum.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Tetik Hassasiyeti</span><span class="rtag">✓ Haptik</span><span class="rtag">⚠️ Pil Ömrü Bilgisi</span><span class="rtag">⚠️ Şarj Süresi</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (73)</div>
+        <div class="hlp-btn">👎 Hayır (6)</div>
+        <span class="rev-date">4 Şubat 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 4 — 3★ tuş sesi -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#e67e22,#b7530a);">NT</div>
+          <div>
+            <div class="rev-name">Naz T.</div>
+            <div class="rev-meta">15 yaşında · Nilüfer, Bursa · 5 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★☆☆</div>
+          <span class="rev-badge b-ver">✓ Satın Aldı</span>
+        </div>
+      </div>
+      <div class="rev-title">Görünüşü ve tutuşu iyi ama tuş sesi beklenenden fazla</div>
+      <div class="rev-text">
+        Tasarımı şık, elimde dengeli duruyor. Oynarken genel olarak rahat. Ama tetik tuşları basarken oldukça sesli çıtırtı yapıyor — özellikle sessiz bir ortamda dikkat çekiyor. Bunu önceden bilseydim biraz düşünürdüm. USB-C girişi de biraz sert, kabloyu takarken zorlanıyorum ve zamanla gevşeyeceğinden korkuyorum. Konfor ve tasarım iyi ama tuş kalitesi bu fiyata biraz daha iyi olabilirdi.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Tasarım</span><span class="rtag">✓ Tutuş Konforu</span><span class="rtag">⚠️ Tuş Sesi</span><span class="rtag">⚠️ USB-C Girişi</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (37)</div>
+        <div class="hlp-btn">👎 Hayır (8)</div>
+        <span class="rev-date">14 Nisan 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 5 — 2★ eski kol bozulmuş, bu alınmış, orijinal oyun modları çalışmıyor -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#c0392b,#8b1a1a);">KÖ</div>
+          <div>
+            <div class="rev-name">Kerem Ö.</div>
+            <div class="rev-meta">17 yaşında · Pendik, İstanbul · 18 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★☆☆☆</div>
+          <span class="rev-badge b-ver">✓ Satın Aldı</span>
+        </div>
+      </div>
+      <div class="rev-title">Eski kolum bozulunca bunu aldım ama bazı oyun modları çalışmıyor 😕</div>
+      <div class="rev-text">
+        Orijinal konsolumun kolu arızalandığı için alternatif olarak bu kontrolörü tercih ettim. Genel kullanım için fena değil; tutuşu rahat, analog çubuklar yeterli hassasiyette. Ama asıl sorunum şu: konsolumun bazı oyunlarındaki özel modlar (örn. uyarlanabilir tetik geri bildirimi gerektiren senaryolar ve bazı adaptif ayar ekranları) bu kontrolörde çalışmıyor ya da sınırlı çalışıyor. Ürün sayfasında "tam uyumlu" yazıyor ancak orijinal kolun sunduğu tüm özellikleri desteklemiyor. Bu bilgi satın almadan önce açıkça belirtilmeli.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Temel Kullanım</span><span class="rtag">✓ Tutuş</span><span class="rtag">⚠️ Özel Oyun Modları</span><span class="rtag">⚠️ Uyumluluk Bilgisi</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (84)</div>
+        <div class="hlp-btn">👎 Hayır (7)</div>
+        <span class="rev-date">2 Nisan 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 6 — 4★ uygulama sorunu -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#16a085,#0e6655);">İD</div>
+          <div>
+            <div class="rev-name">İrem D.</div>
+            <div class="rev-meta">16 yaşında · Konak, İzmir · 14 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★★☆</div>
+          <span class="rev-badge b-ver">✓ Satın Aldı</span>
+        </div>
+      </div>
+      <div class="rev-title">Kontrolör iyi ama eşlik eden uygulama düzgün çalışmıyor</div>
+      <div class="rev-text">
+        Kontrolörün kendisinden memnunum; ele iyi oturuyor, tetik hissi iyi, LED renkleri güzel görünüyor. Kutudan çıkan "NexPlay Companion App" uygulamasını indirdim, tetik hassasiyetini özelleştirmek istedim ama uygulama bağlantıyı zaman zaman kaybediyor ve yaptığım ayarlar kaydedilmiyor. Forumlarda baktım, birden fazla kullanıcı aynı sorunu yaşıyor. Ürünün donanımı iyi ama yazılım desteği bu seviyede tutulmamalı. Uygulama güncellenmeden bu özelliği kullanamıyorsunuz.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Donanım</span><span class="rtag">✓ LED</span><span class="rtag">⚠️ Uygulama Kararlılığı</span><span class="rtag">⚠️ Ayar Kaydı</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (52)</div>
+        <div class="hlp-btn">👎 Hayır (4)</div>
+        <span class="rev-date">19 Nisan 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 7 — 5★ fiyat yüksek ama kaliteli -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#2980b9,#1a5c8a);">UB</div>
+          <div>
+            <div class="rev-name">Umut B.</div>
+            <div class="rev-meta">18 yaşında · Şişli, İstanbul · 22 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★★★</div>
+          <span class="rev-badge b-new">🆕 İlk Yorum</span>
+        </div>
+      </div>
+      <div class="rev-title">Kaliteli bir ürün ama fiyatı yüksek, taksit seçenekleri kısıtlı</div>
+      <div class="rev-text">
+        Birkaç ay biriktirerek aldım. Kalite açısından pişman olmadım — yapım sağlam, tuşlar duyarlı, kablosuz gecikme düşük. Arkadaşlarım da genel olarak olumlu buldu. Ama fiyatı öğrenciler için gerçekten yüksek ve sitedeki taksit seçenekleri yalnızca belirli bankalar için geçerli. Daha esnek ödeme imkânı sunulursa ürün daha geniş bir kitleye ulaşabilir. Bu açıdan markanın düşünmesi gereken bir konu olduğunu düşünüyorum.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ Yapım Kalitesi</span><span class="rtag">✓ Düşük Gecikme</span><span class="rtag">⚠️ Fiyat</span><span class="rtag">⚠️ Taksit Seçenekleri</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (61)</div>
+        <div class="hlp-btn">👎 Hayır (3)</div>
+        <span class="rev-date">21 Nisan 2025</span>
+      </div>
+    </div>
+
+    <!-- YORUM 8 — 3★ uzun vadeli dayanıklılık -->
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-left">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#7f8c8d,#4a5568);">MÇ</div>
+          <div>
+            <div class="rev-name">Mira Ç.</div>
+            <div class="rev-meta">17 yaşında · Çorlu, Tekirdağ · 8 yorum</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="rev-stars">★★★☆☆</div>
+          <span class="rev-badge b-ver">✓ Satın Aldı</span>
+        </div>
+      </div>
+      <div class="rev-title">İlk aylarda iyiydi, sonradan tuş tepkisinde sorun çıktı</div>
+      <div class="rev-text">
+        İlk 3-4 ay sorunsuz kullandım, genel olarak memnundum. Sonrasında sağ tuşlardan birinin tepkisi azaldı, tam basınca kayıt etmiyor gibi hissettiriyor. Markaya bildirdim, "yazılım güncellemesiyle çözülecek" dediler ama iki aydır güncelleme gelmedi. Garanti süreci de biraz yavaş ilerledi, net bir geri dönüş almak zaman aldı. Ürünün başlangıç kalitesi iyi ancak uzun vadeli dayanıklılık ve satış sonrası destek konularında geliştirilmesi gerekiyor.
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">✓ İlk Kullanım</span><span class="rtag">⚠️ Tuş Tepkisi</span><span class="rtag">⚠️ Güncelleme Gecikmesi</span><span class="rtag">⚠️ Satış Sonrası Destek</span>
+      </div>
+      <div class="rev-bottom">
+        <span>Faydalı mı?</span>
+        <div class="hlp-btn">👍 Evet (79)</div>
+        <div class="hlp-btn">👎 Hayır (5)</div>
+        <span class="rev-date">22 Nisan 2025 · <em style="color:#bbb;">4 ay sonra güncellendi</em></span>
+      </div>
+    </div>
+
+  </div><!-- /reviews -->
+
+  <div class="site-footer-bar">
+    <span>© 2025 PixelStore Teknoloji A.Ş.</span>
+    <span>🔒 SSL Güvenli Alışveriş</span>
+    <span>Yardım · İade · Garanti</span>
+  </div>
+
+</div><!-- /shop-frame -->
+
+<!-- SAĞ PANEL -->
+<div class="right-panel">
+
+  <div class="panel-card">
+    <h3>📋 Göreviniz</h3>
+    <div class="task-item">
+      <div class="task-num">1</div>
+      <div>Yorumları bir <strong>Ar-Ge çalışanı</strong> gözüyle okuyun. Müşteriler hangi duygularla bu ürüne bağlanıyor?</div>
+    </div>
+    <div class="task-item">
+      <div class="task-num">2</div>
+      <div>Her yorumdaki <strong>duygu tonu, kelimeler ve emojiler</strong> size ne söylüyor? Not alın.</div>
+    </div>
+    <div class="task-item">
+      <div class="task-num">3</div>
+      <div>Müşteri memnuniyetini artırmak için bir <strong>mesaj ve görsel fikri</strong> tasarlayıp sitede yayınlayın.</div>
+    </div>
+  </div>
+
+  <div class="panel-card">
+    <h3>🎯 Yorum Analiz Çizelgesi</h3>
+    <p style="font-size:11.5px; color:var(--sub); margin-bottom:12px;">Her yorum için duygu tonunu işaretleyin (1 = çok olumsuz · 5 = çok olumlu)</p>
+
+    <div class="sent-row"><span class="sent-label">Efe K. ★★★★★</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">Sude Y. ★★★★☆</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">Baran A. ★★★★★</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">Naz T. ★★★☆☆</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">Kerem Ö. ★★☆☆☆</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">İrem D. ★★★★☆</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">Umut B. ★★★★★</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+    <div class="sent-row"><span class="sent-label">Mira Ç. ★★★☆☆</span><div class="sent-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div></div>
+
+    <div class="wlabel">En Çok Tekrar Eden Şikâyetler</div>
+    <div class="warea h140">Yorumlarda hangi sorunlar birden fazla kez geçiyor? Maddeler hâlinde yazın...</div>
+
+    <div class="wlabel">Duygusal Bağ Kurulan İfadeler</div>
+    <div class="warea h120">Hangi kelimeler ya da emojiler güçlü duygusal bağ kurulduğunu gösteriyor? Örnekler verin...</div>
+
+    <div class="wlabel">En Çok Beğenilen Özellikler</div>
+    <div class="warea h90">Müşterilerin memnun olduğu konular neler?</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Ar-Ge Çalışanı Olarak Dikkat Et</strong>
+    Oyuncular bu kontrolöre para değil <em>kimlik</em> yatırıyor — "artık benden ayrılmaz bir parça", "birlikte savaşıyorduk". Mesajınız bu bağı fark ettiğinizi hissettirmeli ve somut bir iyileştirme vaadi içermelidir.
+  </div>
+
+  <div class="panel-card">
+    <h3>✏️ Mesajınızı Tasarlayın</h3>
+    <p style="font-size:11.5px; color:var(--sub); margin-bottom:10px;">
+      Ürün sayfasına eklenecek bir <strong>müşteri memnuniyeti mesajı</strong> hazırlayın.
+    </p>
+
+    <div class="wlabel">Mesaj Metni</div>
+    <div class="warea h160">Ar-Ge ekibi olarak müşterilere yazacağınız resmi mesaj...</div>
+
+    <div class="wlabel">Neden Bu Tonu Seçtiniz?</div>
+    <div class="warea h140">Kullandığınız dili, kurumsal tonu ve kelime seçimlerinizi ayrıntılı açıklayın. Neden bu yaklaşımı seçtiniz?</div>
+
+    <div class="wlabel">Görsel / Tasarım Fikriniz</div>
+    <div class="warea h120">Mesajınıza hangi görseli ya da simgeyi eklerdiniz? Renk ve stil tercihiniz ne olurdu? Neden?</div>
+
+    <div class="wlabel">Hangi Duyguya Hitap Ediyorsunuz?</div>
+    <div class="warea h140">Yorumlarda tespit ettiğiniz hangi duyguya yanıt vermeye çalıştınız? Bu mesaj müşteri memnuniyetini nasıl artırır?</div>
+  </div>
+
+</div><!-- /right-panel -->
+</div><!-- /layout -->
+</body>
+</html>

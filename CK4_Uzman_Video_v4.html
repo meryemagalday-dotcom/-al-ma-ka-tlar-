@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çalışma Kağıdı 4 — Uzman Rolü</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;0,900;1,300;1,500&family=Epilogue:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:        #f2f0eb;
+  --bg2:       #e8e4dc;
+  --card:      #ffffff;
+  --border:    #d4cfc6;
+  --border2:   #bfb8ad;
+  --text:      #18140e;
+  --sub:       #7a7264;
+  --accent:    #d44c20;       /* turuncu-kırmızı */
+  --accent2:   #2860c0;       /* koyu mavi */
+  --accent3:   #28905a;       /* yeşil — olumlu */
+  --purple:    #7040c0;
+  --panel-bg:  #f8f6f2;
+  --like-col:  #2860c0;
+  --dislike:   #c03028;
+  --vid-bg:    #141010;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Epilogue', sans-serif;
+  color: var(--text);
+  padding: 28px 20px;
+}
+
+/* ── SAYFA BAŞLIĞI ── */
+.page-header {
+  max-width: 1060px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
+}
+.eyebrow { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:3px; color:var(--sub); margin-bottom:6px; }
+.page-title { font-family:'Fraunces',serif; font-size:26px; font-weight:700; color:var(--text); line-height:1.2; }
+.role-badge { display:inline-flex; align-items:center; gap:7px; background:var(--accent2); color:#fff; font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:7px 14px; border-radius:3px; white-space:nowrap; }
+
+/* ── ANA DÜZEN ── */
+.layout { max-width:1060px; margin:0 auto; display:grid; grid-template-columns:1fr 330px; gap:22px; align-items:start; }
+
+/* ══════════════════════════════════
+   VİDEO PLATFORMU — "AGORA"
+══════════════════════════════════ */
+.platform-frame {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 6px 28px rgba(24,20,14,0.10);
+}
+
+/* ── AGORA HEADER ── */
+.agora-header {
+  background: #18140e;
+  height: 52px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* AGORA Logosu — sütun/forum simgesi */
+.agora-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.agora-icon {
+  width: 32px; height: 32px;
+  flex-shrink: 0;
+}
+
+.agora-wordmark {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.agora-wordmark span { color: var(--accent); }
+
+.agora-nav {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #888;
+}
+.agora-nav a { color:#999; text-decoration:none; }
+
+.agora-search {
+  margin-left: auto;
+  background: #2c2820;
+  border: 1px solid #4a4030;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: #888;
+  width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+}
+
+.agora-icons {
+  display: flex;
+  gap: 12px;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+/* ── VİDEO PLAYER ── */
+.video-player {
+  background: var(--vid-bg);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Arka plan — stüdyo ortamı hissi */
+.video-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 50%, rgba(40,96,192,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 50%, rgba(212,76,32,0.15) 0%, transparent 55%),
+    linear-gradient(180deg, #1e1818 0%, #141010 100%);
+}
+
+/* Konuşmacı kartları — stüdyo hissi */
+.speakers-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 60px;
+  align-items: flex-end;
+  padding: 0 40px;
+}
+
+.speaker-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.speaker-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  border: 3px solid rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.speaker-avatar.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(212,76,32,0.3), 0 0 20px rgba(212,76,32,0.2);
+}
+
+.speaker-avatar.blue-theme {
+  background: linear-gradient(145deg, #0e1828, #1e3060);
+}
+
+.speaker-avatar.red-theme {
+  background: linear-gradient(145deg, #281008, #602010);
+}
+
+/* Konuşan göstergesi — nokta animasyonu -->statik -->sadece görsel -->aktif konuşan gösterge -->yeşil dot -->sol konuşmacıda -->static versiyon */
+.speaking-dot {
+  position: absolute;
+  bottom: 4px; right: 4px;
+  width: 12px; height: 12px;
+  background: #28c060;
+  border-radius: 50%;
+  border: 2px solid var(--vid-bg);
+}
+
+.speaker-info { text-align: center; }
+.speaker-name {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+.speaker-title { font-size: 10.5px; color: rgba(255,255,255,0.55); }
+
+/* VS metni ortada -->stüdyo tartışma formatı -->görsel ayırıcı -->büyük ve belirgin -->ama saydam */
+.vs-divider {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255,255,255,0.08);
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+  align-self: center;
+}
+
+/* Video kontrolleri -->oynatma çubuğu -->alt kısım -->gerçekçi video player -->progress bar -->zaman -->ses -->tam ekran -->kalite -->altyazı -->tüm kontrol elemanları -->simüle -->cursor default -->fonksiyonel değil -->sadece görsel -->tamamdır */
+.video-controls {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);
+  padding: 12px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 5;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  position: relative;
+  cursor: default;
+}
+
+.progress-fill {
+  width: 37%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -5px; top: -4px;
+  width: 12px; height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.ctrl-btn { cursor: default; }
+.time-display { font-size: 12px; color: rgba(255,255,255,0.8); font-family: 'Epilogue', sans-serif; }
+.ctrl-right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.quality-badge { font-size: 10px; background: rgba(255,255,255,0.15); color: #fff; padding: 2px 6px; border-radius: 3px; cursor: default; }
+
+/* Canlı yayın / tarih bilgisi -->sol üst -->video üstüne -->küçük bilgi -->geçmiş tartışma -->kaydedilmiş format -->değil canlı */
+.video-meta-overlay {
+  position: absolute;
+  top: 12px; left: 14px;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recorded-badge {
+  background: #444;
+  color: #ccc;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+/* ── VİDEO BİLGİSİ ── */
+.video-info {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.video-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+
+.vstat { display: flex; align-items: center; gap: 4px; }
+.vstat strong { color: var(--text); }
+
+/* Beğeni butonları -->video düzeyinde -->büyük thumbs up/down -->gerçekçi -->youtube stili -->ama farklı renk -->2 renk -->like mavi dislike kırmızı -->sayılarla -->visual language -->güçlü -->net */
+.video-reactions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.react-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: default;
+  font-family: 'Epilogue', sans-serif;
+  border: 1.5px solid transparent;
+}
+
+.react-like {
+  background: #e8f0fc;
+  color: var(--like-col);
+  border-color: #c0d0f0;
+}
+
+.react-dislike {
+  background: #fce8e8;
+  color: var(--dislike);
+  border-color: #f0c0c0;
+}
+
+.react-share {
+  background: var(--bg2);
+  color: var(--sub);
+  border-color: var(--border);
+}
+
+.react-save {
+  background: var(--bg2);
+  color: var(--sub);
+  border-color: var(--border);
+}
+
+/* Konuşmacı profil satırı -->video bilgisi altında -->channel/profil -->avatar + ad + abone -->takip et butonu -->youtube formatı -->ama daha editorial */
+.channel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--bg2);
+}
+
+.channel-avatar-wrap { display: flex; gap: -4px; }
+
+.ch-av {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  border: 2px solid #fff;
+}
+
+.ch-av:last-child { margin-left: -8px; }
+
+.ch-info { flex: 1; }
+.ch-name { font-weight: 600; font-size: 13px; color: var(--text); }
+.ch-sub { font-size: 11.5px; color: var(--sub); }
+
+.subscribe-btn {
+  background: var(--text);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: default;
+  font-family: 'Epilogue', sans-serif;
+}
+
+/* Video açıklama -->detay -->konular listesi -->expandable hissi -->ama kapalı -->bir özet -->önemli noktalar -->hashtag -->timestamp -->show more butonu */
+.video-desc {
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #3a3020;
+  line-height: 1.7;
+}
+
+.desc-timestamps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.ts-item { display: flex; gap: 8px; }
+.ts-time { color: var(--accent2); font-weight: 600; cursor: default; flex-shrink: 0; }
+.ts-label { color: var(--sub); }
+
+.desc-tags { margin-top: 8px; font-size: 12px; color: var(--accent2); }
+
+/* ── YORUMLAR ── */
+.comments-section {
+  padding: 16px 18px;
+}
+
+.comments-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.comments-count {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sort-btn {
+  font-size: 12px;
+  color: var(--sub);
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Yorum yazma alanı -->simülasyon -->üstte -->girdi kutusu -->yazma arayüzü -->gerçekmiş gibi -->cursor default -->fonksiyonel değil -->sadece görsel */
+.comment-write {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cw-av {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.cw-input {
+  flex: 1;
+  border-bottom: 1.5px solid var(--border2);
+  padding: 6px 0;
+  font-size: 13px;
+  color: #aaa;
+  font-style: italic;
+  font-family: 'Epilogue', sans-serif;
+}
+
+/* Tek yorum yapısı -->ana yorum + altında cevap(lar) -->girinti ile -->youtube benzeri -->ama daha editorial ton */
+.comment-thread {
+  margin-bottom: 14px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.c-av {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  font-family: 'Fraunces', serif;
+}
+
+.c-body { flex: 1; }
+
+.c-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.c-name { font-weight: 700; font-size: 13px; color: var(--text); }
+.c-badge {
+  font-size: 9.5px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.badge-expert { background: #e8eef8; color: var(--accent2); }
+.badge-top    { background: #fff0e8; color: var(--accent); }
+.badge-new    { background: #e8f4ec; color: var(--accent3); }
+.c-time { font-size: 11px; color: #bbb; margin-left: auto; }
+
+.c-text {
+  font-size: 13px;
+  color: #2a2014;
+  line-height: 1.65;
+  margin-bottom: 7px;
+}
+
+/* Yorum alt satırı -->beğen/beğenme sayıları -->cevap ver butonu -->rapor et -->tüm standart video yorum etkileşimleri */
+.c-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.c-act-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: default;
+  padding: 3px 8px;
+  border-radius: 14px;
+  transition: background 0.15s;
+}
+
+.c-act-btn.like-on { color: var(--like-col); background: #e8f0fc; }
+.c-act-btn.dislike-on { color: var(--dislike); background: #fce8e8; }
+
+.c-act-sep { color: var(--border2); }
+
+/* Cevap yorumu -->girintili -->daha küçük avatar -->soluk arka plan -->2. seviye -->sadece tek seviye -->daha fazlası yok -->youtube da öyle */
+.reply-thread {
+  margin-top: 8px;
+  margin-left: 44px;
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+}
+
+.reply-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.r-av {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.r-body { flex: 1; }
+.r-name { font-weight: 700; font-size: 12px; color: var(--text); margin-right: 5px; }
+.r-mention { color: var(--accent2); font-weight: 600; margin-right: 5px; font-size: 12px; }
+.r-text { font-size: 12px; color: #3a3020; line-height: 1.6; display: inline; }
+.r-actions { display: flex; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--sub); }
+.r-act { display: flex; align-items: center; gap: 3px; cursor: default; }
+.r-act.like-on { color: var(--like-col); }
+.r-act.dis-on  { color: var(--dislike); }
+
+/* Daha fazla göster butonu -->her thread için */
+.show-replies {
+  font-size: 12.5px;
+  color: var(--accent2);
+  font-weight: 600;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0 44px;
+  padding: 3px 0;
+}
+
+/* ── SAĞ PANEL ── */
+.right-panel { display:flex; flex-direction:column; gap:16px; }
+
+.panel-card {
+  background: var(--panel-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 16px 18px;
+}
+
+.panel-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item { display:flex; gap:10px; margin-bottom:11px; font-size:12.5px; line-height:1.58; color:#3a3014; }
+.task-num { width:21px; height:21px; border-radius:50%; background:var(--accent2); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+
+.wlabel { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--sub); margin-top:12px; margin-bottom:5px; }
+.warea { border:1.5px solid var(--border2); border-radius:7px; padding:10px 12px; font-size:12.5px; color:#aaa; line-height:1.6; background:#fff; font-family:'Epilogue',sans-serif; font-style:italic; width:100%; }
+.warea.h80  { min-height:80px; }
+.warea.h100 { min-height:100px; }
+.warea.h120 { min-height:120px; }
+.warea.h140 { min-height:140px; }
+.warea.h160 { min-height:160px; }
+
+/* Tartışma kalitesi çizelgesi -->her yorum için -->kategori seçimi -->tek veya çoklu -->kutucuk işaretleme -->elle yapılır -->kağıda basıldığında -->elle doldurulur -->tabloya benzer -->ama daha hafif -->işlevsel -->pedagojik araç */
+.analysis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 6px;
+  table-layout: fixed;
+}
+
+.analysis-table th {
+  background: var(--bg2);
+  padding: 5px 4px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--sub);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.analysis-table th:first-child {
+  text-align: left;
+  width: 44%;
+}
+
+.analysis-table th:not(:first-child) {
+  width: 14%;
+}
+
+.analysis-table td {
+  padding: 4px 4px;
+  border: 1px solid var(--border);
+  text-align: center;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.analysis-table td:first-child {
+  text-align: left;
+  font-size: 10.5px;
+  color: #3a3014;
+  padding-left: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.analysis-table tr:nth-child(even) td { background: #faf8f4; }
+
+.check-cell {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--border2);
+  border-radius: 3px;
+  display: inline-block;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.tip-box {
+  background: #f8f6ee;
+  border: 1.5px solid #e0d0a0;
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #4a3c10;
+}
+.tip-box strong { display:block; margin-bottom:4px; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--accent); }
+
+.notice-box {
+  background: #f0f4fc;
+  border: 1.5px solid #c0d0f0;
+  border-left: 3px solid var(--accent2);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #1a2c5a;
+  margin-top: 10px;
+}
+.notice-box strong { color: var(--accent2); }
+
+.tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.atag { background:#fff; border:1.5px solid var(--border2); border-radius:20px; padding:4px 11px; font-size:11px; color:var(--sub); cursor:default; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background:#fff; padding:10px; margin:0; font-size:11px; }
+  .platform-frame { box-shadow:none; border:1px solid #ccc; break-inside:avoid; }
+  .layout { grid-template-columns: 1fr 300px; gap:14px; }
+  .page-header { margin-bottom:14px; }
+  .video-player { min-height:200px; }
+  .agora-header { height:42px; }
+  .right-panel { break-inside: avoid; }
+  .panel-card { break-inside: avoid; page-break-inside: avoid; }
+  .warea { border:1.5px solid #bbb; background:#fff; }
+  .analysis-table td, .analysis-table th { padding:4px 6px; font-size:10px; }
+  .check-cell { width:14px; height:14px; border:1.5px solid #999; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Dijital Beşeri Bilimler — Duygu Analizi Etkinliği</div>
+    <div class="page-title">Çalışma Kağıdı 4 — Video Yorum Analizi</div>
+  </div>
+  <div class="role-badge">🔬 Uzman Rolü</div>
+</div>
+
+<div class="layout">
+<div class="platform-frame">
+
+  <!-- ══ AGORA HEADER ══ -->
+  <div class="agora-header">
+    <div class="agora-logo">
+      <svg class="agora-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <!-- Agora ikonu: antik forum sütunları stilize -->
+        <rect width="32" height="32" rx="6" fill="#2c2418"/>
+        <!-- Zemin çizgisi -->
+        <rect x="4" y="26" width="24" height="2.5" rx="1" fill="#d44c20"/>
+        <!-- Sol sütun -->
+        <rect x="6" y="10" width="4" height="16" rx="1" fill="#c8b890"/>
+        <rect x="5" y="8" width="6" height="3" rx="1" fill="#d4c8a0"/>
+        <!-- Orta sütun — yüksek -->
+        <rect x="14" y="6" width="4" height="20" rx="1" fill="#e0d0b0"/>
+        <rect x="13" y="4" width="6" height="3" rx="1" fill="#e8dcc0"/>
+        <!-- Sağ sütun -->
+        <rect x="22" y="10" width="4" height="16" rx="1" fill="#c8b890"/>
+        <rect x="21" y="8" width="6" height="3" rx="1" fill="#d4c8a0"/>
+        <!-- Üst çatı çizgisi -->
+        <path d="M 4 8 L 16 3 L 28 8" fill="none" stroke="#d44c20" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="agora-wordmark">ag<span>o</span>ra</div>
+    </div>
+    <nav class="agora-nav">
+      <a href="#">Ana Sayfa</a>
+      <a href="#">Keşfet</a>
+      <a href="#">Tartışmalar</a>
+      <a href="#">Canlı</a>
+    </nav>
+    <div class="agora-search">🔍 Video, kanal, konu ara...</div>
+    <div class="agora-icons">
+      <span>🔔</span>
+      <span style="position:relative;">✉️<span style="position:absolute;top:-4px;right:-5px;width:9px;height:9px;background:var(--accent);border-radius:50%;border:1.5px solid #18140e;display:block;"></span></span>
+      <span>👤</span>
+    </div>
+  </div>
+
+  <!-- ══ VİDEO PLAYER ══ -->
+  <div class="video-player">
+    <div class="video-bg"></div>
+
+    <div class="video-meta-overlay">
+      <div class="recorded-badge">KAYIT</div>
+      14 Nisan 2025 · agora Özel Tartışma Serisi
+    </div>
+
+    <div class="speakers-row">
+      <div class="speaker-card">
+        <div class="speaker-avatar blue-theme active">
+          💻
+          <div class="speaking-dot"></div>
+        </div>
+        <div class="speaker-info">
+          <div class="speaker-name">Emre Doğan</div>
+          <div class="speaker-title">Teknoloji Uzmanı & Girişimci · TechLab TR</div>
+        </div>
+      </div>
+
+      <div class="vs-divider">vs</div>
+
+      <div class="speaker-card">
+        <div class="speaker-avatar red-theme">
+          📚
+        </div>
+        <div class="speaker-info">
+          <div class="speaker-name">Prof. Dr. Ayşe Kara</div>
+          <div class="speaker-title">Eğitim Bilimci</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-controls">
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <div class="controls-row">
+        <span class="ctrl-btn">⏮</span>
+        <span class="ctrl-btn">▶️</span>
+        <span class="ctrl-btn">⏭</span>
+        <span class="ctrl-btn">🔊</span>
+        <span class="time-display">34:12 / 1:28:45</span>
+        <div class="ctrl-right">
+          <div class="quality-badge">1080p</div>
+          <span class="ctrl-btn">CC</span>
+          <span class="ctrl-btn">⚙️</span>
+          <span class="ctrl-btn">⛶</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ VİDEO BİLGİSİ ══ -->
+  <div class="video-info">
+    <div class="video-title">
+      "Sosyal Medya Gençlere Gerçekten Zararlı Mı?" — Emre Doğan & Prof. Dr. Ayşe Kara ile Büyük Tartışma
+    </div>
+
+    <div class="video-stats-row">
+      <div class="vstat">👁 <strong>3.124.880</strong> görüntüleme</div>
+      <div class="vstat">📅 14 Nisan 2025</div>
+      <div class="vstat">⏱ 1 sa 28 dk</div>
+      <div class="vstat">📌 agora Özel Tartışma Serisi — Bölüm 12</div>
+    </div>
+
+    <div class="video-reactions">
+      <div class="react-btn react-like">👍 84.200</div>
+      <div class="react-btn react-dislike">👎 12.480</div>
+      <div class="react-btn react-share">↗️ Paylaş</div>
+      <div class="react-btn react-save">🔖 Kaydet</div>
+    </div>
+
+    <div class="channel-row">
+      <div class="channel-avatar-wrap">
+        <div class="ch-av" style="background:linear-gradient(135deg,#1e3060,#0e1830);">💻</div>
+        <div class="ch-av" style="background:linear-gradient(135deg,#601020,#300810);">📚</div>
+      </div>
+      <div class="ch-info">
+        <div class="ch-name">agora Tartışma Kanalı</div>
+        <div class="ch-sub">1.24M abone · Teknoloji, Eğitim, Toplum</div>
+      </div>
+      <button class="subscribe-btn">+ Abone Ol</button>
+    </div>
+
+    <div class="video-desc">
+      <strong style="font-size:13px;">Bu videoda konuşulan konular:</strong><br>
+      Teknoloji girişimcisi Emre Doğan ve eğitim bilimci Prof. Dr. Ayşe Kara, sosyal medyanın gençlerin eğitimi ve gelişimi üzerindeki etkilerini tartışıyor. Teknoloji dünyasından ve eğitim cephesinden iki farklı bakış açısı zaman zaman keskin biçimde ayrışıyor.<br>
+      <div class="desc-timestamps">
+        <div class="ts-item"><span class="ts-time">00:00</span><span class="ts-label">Giriş ve tanışma</span></div>
+        <div class="ts-item"><span class="ts-time">08:20</span><span class="ts-label">Sosyal medyanın öğrenme sürecine etkisi</span></div>
+        <div class="ts-item"><span class="ts-time">22:45</span><span class="ts-label">Platform tasarımı mı, eğitim politikası mı?</span></div>
+        <div class="ts-item"><span class="ts-time">41:10</span><span class="ts-label">Dikkat dağınıklığı ve derin öğrenme sorunu</span></div>
+        <div class="ts-item"><span class="ts-time">58:30</span><span class="ts-label">Çözüm önerileri — iki uzman anlaşıyor mu?</span></div>
+        <div class="ts-item"><span class="ts-time">1:18:00</span><span class="ts-label">İzleyici soruları</span></div>
+      </div>
+      <div class="desc-tags">#SosyalMedya #GençlerVeTeknoloji #EğitimveTeknoloji #agora #BüyükTartışma</div>
+    </div>
+  </div>
+
+  <!-- ══ YORUMLAR ══ -->
+  <div class="comments-section">
+    <div class="comments-header-row">
+      <div class="comments-count">4.832 Yorum</div>
+      <div class="sort-btn">↕ Sırala: En Beğenilenler ▾</div>
+    </div>
+
+    <div class="comment-write">
+      <div class="cw-av">👤</div>
+      <div class="cw-input">Yorumunu yaz...</div>
+    </div>
+
+    <!-- ── YORUM 1 — Destekleyici, Prof. Kara tarafı, bilgili -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#1e3060,#0e1c48);">AY</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">ayse.yilmaz</span>
+            <span class="c-badge badge-expert">Bilgisayar Mühendisliği Öğrencisi</span>
+            <span class="c-time">3 gün önce</span>
+          </div>
+          <div class="c-text">Prof. Kara'nın 41. dakikada söylediği karşılaştırma kültürü argümanı gerçekten güçlü ve araştırmalarla destekleniyor. Sosyal karşılaştırma teorisi (Carr, 2010 — "The Shallows") tam da bunu açıklıyor — sosyal medya bu süreci hızlandırıyor. Emre Bey'in "bireysel sorumluluk" argümanı ise yapısal faktörleri görmezden geliyor bence.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 1.204</div>
+            <div class="c-act-btn">👎 38</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#601020,#400010);">MC</div>
+          <div class="r-body">
+            <span class="r-name">emre_dogan_resmi ✓</span>
+            <span class="r-mention">@ayse.yilmaz</span>
+            <span class="r-text">Festinger'ı doğru okudunuz, katılıyorum. Ama platform tasarımını eleştirirken bireyin "farkındalık" kapasitesini de hesaba katmalıyız. Her ikisi de doğru.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 487</div>
+              <div class="r-act">👎 22</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 2 — Duygusal, kişisel deneyim, destek -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#28905a,#185a38);">EK</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">ege.k</span>
+            <span class="c-time">3 gün önce</span>
+          </div>
+          <div class="c-text">Lise çağında bunu yaşadım. Sürekli başkalarının hayatına bakıp kendimi yetersiz hissettim, sonunda hesabımı kapattım ve gerçekten rahatladım. Prof. Kara'nın anlattıkları tam benim deneyimimle örtüşüyor. Bu bir kişilik sorunu değil, tasarım sorunu.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 3.841</div>
+            <div class="c-act-btn">👎 144</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#804040,#502020);">ZY</div>
+          <div class="r-body">
+            <span class="r-name">zeynep.yld</span>
+            <span class="r-mention">@ege.k</span>
+            <span class="r-text">Ben de aynısını yaptım. Ama sonra tekrar döndüm çünkü sosyal hayatımdan kopmuş hissettim. Soru şu: çözüm kapatmak mı olmalı, yoksa daha iyi bir sistem mi?</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 892</div>
+              <div class="r-act">👎 15</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 3 — Tartışmayı yanlış anlayan, hatalı sonuç -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#904820,#603010);">KD</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">kaan.dem</span>
+            <span class="c-time">2 gün önce</span>
+          </div>
+          <div class="c-text">Sonuç net: sosyal medya kesinlikle zararlı ve yasaklanmalı. Prof. Kara da Emre Bey de bunu söyledi zaten. Kullanmak isteyenler bencil düşünüyor.</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 203</div>
+            <div class="c-act-btn dislike-on">👎 1.204</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#1e3060,#0e1c48);">AY</div>
+          <div class="r-body">
+            <span class="r-name">ayse.yilmaz</span>
+            <span class="r-mention">@kaan.dem</span>
+            <span class="r-text">İkisi de bunu söylemedi. Emre Bey tam tersi bir pozisyon aldı. Videoyu baştan izlemenizi öneririm, özellikle 22. dakikayı.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 2.108</div>
+              <div class="r-act">👎 41</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 4 — Kaba dil, saldırgan, kişiye yönelik -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#703030,#401010);">BA</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">berk.a</span>
+            <span class="c-time">2 gün önce</span>
+          </div>
+          <div class="c-text">Emre Doğan her zaman böyle saçmalıyor. Kitap yazmak onu uzman yapmaz. Prof. Kara da bu adam ile aynı sahneye çıkmamalıydı, kendini küçülttü. 👎</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 89</div>
+            <div class="c-act-btn dislike-on">👎 1.847</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#28905a,#186040);">NT</div>
+          <div class="r-body">
+            <span class="r-name">nida.t</span>
+            <span class="r-mention">@berk.a</span>
+            <span class="r-text">Fikirlerine katılmıyorsak argümanlarını çürütürüz, kişiye saldırmayız. Tam da bu video'nun konusu bu aslında.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 3.204</div>
+              <div class="r-act">👎 28</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 5 — Analitik, dengeli, iyi tartışma örneği -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#7040c0,#4820a0);">SÖ</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">selin.oz</span>
+            <span class="c-badge badge-top">🏆 Top Yorumcu</span>
+            <span class="c-time">3 gün önce</span>
+          </div>
+          <div class="c-text">Her iki konuşmacı da güçlü noktalara değindi ama anlaşmazlık noktasını şöyle özetleyebilirim: Prof. Kara platform tasarımını yapısal bir sorun olarak görüyor. Emre Bey ise medya okuryazarlığını çözüm olarak öneriyor. Aslında bu iki yaklaşım çelişkili değil, tamamlayıcı. Sorun her ikisini de ayrı kategorilerde ele almamız.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 4.892</div>
+            <div class="c-act-btn">👎 67</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 6 — Konuşmacıya kişisel soru, konu dışı -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#404040,#202020);">UB</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">umut.bl</span>
+            <span class="c-time">2 gün önce</span>
+          </div>
+          <div class="c-text">Prof. Kara hangi üniversitede çalışıyor? Öğrencisi olmak istiyorum. Ayrıca Instagram hesabı var mı? 😄</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 312</div>
+            <div class="c-act-btn">👎 88</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#1e3060,#0e1c48);">AK</div>
+          <div class="r-body">
+            <span class="r-name">prof_kara_resmi ✓</span>
+            <span class="r-mention">@umut.bl</span>
+            <span class="r-text">İstanbul Üniversitesi'nde çalışıyorum. Ve evet, sosyal medya hesabım var 😊 Ama bu soruya güldüm, video içeriğiyle bağlantılı bir ironi var burada.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 1.840</div>
+              <div class="r-act">👎 12</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 7 — Komplo teorisi / dezenformasyon -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#606020,#404010);">AD</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">arda.dnz</span>
+            <span class="c-time">1 gün önce</span>
+          </div>
+          <div class="c-text">Bu tartışma sahte, ikisi de sosyal medya şirketlerinden para alıyor. Gerçek uzmanlar hiç video çekmez zaten. Her şey kontrol altında, uyanın.</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 44</div>
+            <div class="c-act-btn dislike-on">👎 2.340</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 8 — Yapıcı eleştiri, karşı argüman -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#206080,#104060);">İD</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">ipek.d</span>
+            <span class="c-badge badge-new">İlk Yorum</span>
+            <span class="c-time">1 gün önce</span>
+          </div>
+          <div class="c-text">Emre Bey'in yaklaşımını daha ikna edici buluyorum. Sosyal medyayı zararlı ilan etmek yerine nasıl kullanıldığına bakmak lazım. Araç değil, kullanım şekli belirleyici. Ama 58. dakikadaki kanıt eksikliği argümanını daha destekleyebilirdi.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 1.108</div>
+            <div class="c-act-btn">👎 204</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#601020,#400010);">MC</div>
+          <div class="r-body">
+            <span class="r-name">emre_dogan_resmi ✓</span>
+            <span class="r-mention">@ipek.d</span>
+            <span class="r-text">Haklı bir eleştiri. O bölümde daha fazla araştırma verisi sunabilirdim. Aslında yeni projemde bu verilerle çalışıyorum.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 640</div>
+              <div class="r-act">👎 31</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 9 — Duygusal, yüzeysel, konu dışı -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#c04080,#802060);">RK</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">rana.kl</span>
+            <span class="c-time">1 gün önce</span>
+          </div>
+          <div class="c-text">Emre Bey çok yakışıklı, sesini dinlemek çok güzel 😄 Konudan biraz kopuyorum bazen ama izlemekten keyif aldım. Devamı gelsin! ❤️</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 540</div>
+            <div class="c-act-btn">👎 213</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 10 — Yanlış bilgi, güven verici ama hatalı -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#408060,#205040);">OT</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">onur.t</span>
+            <span class="c-time">22 sa önce</span>
+          </div>
+          <div class="c-text">Araştırmalar gösteriyor ki günde 30 dakikadan fazla sosyal medya kullanmak IQ'yu %15 düşürüyor. Bunu bir yerde okumuştum, Prof. Kara da benzer bir şey söyledi sanırım.</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 124</div>
+            <div class="c-act-btn dislike-on">👎 987</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#1e3060,#0e1c48);">AY</div>
+          <div class="r-body">
+            <span class="r-name">ayse.yilmaz</span>
+            <span class="r-mention">@onur.t</span>
+            <span class="r-text">Böyle bir araştırma yok. Prof. Kara da bunu söylemedi. Kaynak belirtmeden böyle kesin ifadeler kullanmak yanlış bilginin yayılmasına katkıda bulunur.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 1.780</div>
+              <div class="r-act">👎 22</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 11 — Yapıcı soru, tartışmayı ilerletiyor -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#305080,#1a3060);">DÇ</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">dila.ce</span>
+            <span class="c-time">20 sa önce</span>
+          </div>
+          <div class="c-text">İki uzman da çözüm önerisinde hemfikir miydi? Anlaşmazlığı gördük ama ortak bir zemin var mı aralarında? Bu kısmı kaçırmışım galiba, birisi özet geçebilir mi?</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 734</div>
+            <div class="c-act-btn">👎 14</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#7040c0,#4820a0);">SÖ</div>
+          <div class="r-body">
+            <span class="r-name">selin.oz</span>
+            <span class="r-mention">@dila.ce</span>
+            <span class="r-text">58. dakikadan itibaren izle, ortak nokta medya okuryazarlığı eğitimi. İkisi de buna vurgu yaptı.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 412</div>
+              <div class="r-act">👎 8</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 12 — Tarafgir, kutuplaştırıcı -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#802020,#501010);">MÇ2</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">mustafa.cc</span>
+            <span class="c-time">18 sa önce</span>
+          </div>
+          <div class="c-text">Prof. Kara'ya katılanlar gerçekten hiç düşünmüyor. Emre Bey her şeyi çok daha net açıkladı. Karşı taraf sadece duygusal konuşuyor, kanıt yok.</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 178</div>
+            <div class="c-act-btn dislike-on">👎 1.240</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 13 — Kendi deneyimi, destekleyici, duygusal -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#286040,#184028);">NT</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">nida.tk</span>
+            <span class="c-time">16 sa önce</span>
+          </div>
+          <div class="c-text">Bu tartışmayı okul için izledim ama gerçekten çok şey öğrendim. Özellikle karşılaştırma kültürü kısmı beni düşündürdü. Kendimi sürekli başkalarıyla kıyasladığımı fark ettim ve bunun nereden geldiğini şimdi daha iyi anlıyorum.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 2.108</div>
+            <div class="c-act-btn">👎 34</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 14 — Alakasız reklam/spam -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#808080,#404040);">PR</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">promo_hesap99</span>
+            <span class="c-time">14 sa önce</span>
+          </div>
+          <div class="c-text">Sosyal medyadan para kazanmak isteyenler hemen DM atın! Günde 2 saat çalışarak aylık 50.000₺ 🔥🔥🔥 Linki biyografimde!</div>
+          <div class="c-actions">
+            <div class="c-act-btn">👍 12</div>
+            <div class="c-act-btn dislike-on">👎 4.208</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 15 — Orta görüş, köprü kuran -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#406080,#203050);">KÇ</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">kaan.ce</span>
+            <span class="c-time">12 sa önce</span>
+          </div>
+          <div class="c-text">Yorumları okuyunca fark ettim: insanlar tartışmayı izliyor ama kendi önceden var olan görüşlerini onaylatmak için kullanıyor. Kara'yı sevenler sadece Kara'nın haklı olduğu anları, Emre Bey'i sevenler sadece onun güçlü noktalarını paylaşıyor. Bu da tartışmanın konusunun tam örneği aslında.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 5.204</div>
+            <div class="c-act-btn">👎 88</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-thread">
+        <div class="reply-item">
+          <div class="r-av" style="background:linear-gradient(135deg,#1e3060,#0e1c48);">AK</div>
+          <div class="r-body">
+            <span class="r-name">prof_kara_resmi ✓</span>
+            <span class="r-mention">@kaan.ce</span>
+            <span class="r-text">Bu yorum, konferans salonunda sunabileceğim bir gözlem. "Onay yanlılığı" (confirmation bias) dijital tartışmada tam olarak böyle işliyor. Teşekkür ederim.</span>
+            <div class="r-actions">
+              <div class="r-act like-on">👍 3.108</div>
+              <div class="r-act">👎 24</div>
+              <div class="r-act">↩ Cevapla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 16 — Kısa, oy isteyici, içeriksiz -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#606060,#303030);">BK</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">bora.k</span>
+            <span class="c-time">10 sa önce</span>
+          </div>
+          <div class="c-text">Kim Prof. Kara taraftaysa 👍 atsın, kim Emre Bey taraftaysa 👎 atsın! 😂</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 8.401</div>
+            <div class="c-act-btn dislike-on">👎 3.204</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 17 — Eleştiri ama saygılı, farklı görüş -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#204060,#102030);">MK</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">merve.k</span>
+            <span class="c-time">8 sa önce</span>
+          </div>
+          <div class="c-text">Konuşmacılar birbirinin sözünü çok kesiyordu, bu tartışmanın kalitesini düşürdü. İki tarafın görüşlerini tam olarak anlayamadan tartışma bitti. Moderatör daha aktif olmalıydı diye düşünüyorum.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 1.840</div>
+            <div class="c-act-btn">👎 120</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 18 — Duygusal tepki, taraf tutma -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#c06020,#803010);">ET</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">emre.t</span>
+            <span class="c-time">6 sa önce</span>
+          </div>
+          <div class="c-text">Emre Bey'e katılmıyorum ama en azından saygılı dinledim. Asıl sorun bu yorumları okuduğumda görülüyor — insanlar fikirle değil kişiyle tartışıyor. Çok üzücü.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 2.341</div>
+            <div class="c-act-btn">👎 67</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 19 — Özet ve değerlendirme, iyi örnek -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#2060a0,#103070);">BÇ</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">berk.ce</span>
+            <span class="c-badge badge-expert">Eğitim Bilimleri Öğrencisi</span>
+            <span class="c-time">4 sa önce</span>
+          </div>
+          <div class="c-text">Bu tartışmada en değerli an 58. dakikaydı. İki uzman anlaşmazlıklarına rağmen "medya okuryazarlığı zorunlu" noktasında buluştu. Bir tartışmanın kalitesi tarafların haklılığıyla değil, ortak zemin bulma kapasitesiyle ölçülür bence.</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 3.780</div>
+            <div class="c-act-btn">👎 44</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── YORUM 20 — Genel memnuniyet, teşvik edici -->
+    <div class="comment-thread">
+      <div class="comment-item">
+        <div class="c-av" style="background:linear-gradient(135deg,#186048,#0e3828);">ZT</div>
+        <div class="c-body">
+          <div class="c-top">
+            <span class="c-name">zeynep.tk</span>
+            <span class="c-badge badge-new">🆕 Yeni Üye</span>
+            <span class="c-time">2 sa önce</span>
+          </div>
+          <div class="c-text">Bu videoyu okul ödevi için izledim ama şimdi tüm seriyi izlemek istiyorum. Konunun bu kadar derinlikli işlendiğini görünce şaşırdım. Kaliteli içerik ürettiğiniz için teşekkürler agora!</div>
+          <div class="c-actions">
+            <div class="c-act-btn like-on">👍 1.204</div>
+            <div class="c-act-btn">👎 22</div>
+            <div class="c-act-sep">·</div>
+            <div class="c-act-btn">↩ Cevapla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /comments-section -->
+</div><!-- /platform-frame -->
+
+<!-- ══ SAĞ PANEL ══ -->
+<div class="right-panel">
+
+  <div class="panel-card">
+    <h3>📋 Göreviniz</h3>
+    <div class="task-item"><div class="task-num">1</div><div>Yorumları bir <strong>uzman</strong> gözüyle okuyun. Hangi yorumlar tartışmayı ilerletiyor, hangileri zayıflatıyor?</div></div>
+    <div class="task-item"><div class="task-num">2</div><div>Her yorumun içerdiği <strong>bilgi, duygu ve tartışma tarzı</strong>nı analiz edin.</div></div>
+    <div class="task-item"><div class="task-num">3</div><div>Tartışma kültürünün gelişimine yönelik bir <strong>afiş, başlık ve slogan</strong> tasarlayın.</div></div>
+  </div>
+
+  <!-- Yorum Kategorilendirme -->
+  <div class="panel-card">
+    <h3>🔍 Yorum Analiz Çizelgesi</h3>
+    <p style="font-size:11.5px; color:var(--sub); margin-bottom:10px;">Her yorum için uygun kategoriyi işaretleyin:</p>
+
+    <table class="analysis-table">
+      <thead>
+        <tr>
+          <th>Yorum</th>
+          <th>Bilgi</th>
+          <th>Duygu</th>
+          <th>Saldırı</th>
+          <th>Yapıcı</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. ayse.yilmaz</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>2. ege.k</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>3. kaan.dem</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>4. berk.a</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>5. selin.oz</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>6. umut.bl</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>7. arda.dnz</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>8. ipek.d</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>9. rana.kl</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>10. onur.t</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>11. dila.ce</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>12. mustafa.cc</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>13. nida.tk</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>14. promo_hesap99</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>15. kaan.ce</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>16. bora.k</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>17. merve.k</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>18. emre.t</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>19. berk.ce</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+        <tr><td>20. zeynep.tk</td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td><td><div class="check-cell"></div></td></tr>
+      </tbody>
+    </table>
+
+    <div class="notice-box" style="margin-top:10px;">
+      👍 <strong>Dikkat — Beğeni Sayıları:</strong> Her yorumun kaç beğeni ve dislike aldığına bakın. En çok beğenilen yorumlar hangi kategoride? Duygusal mı, bilgi içeren mi, yapıcı mı? Bu fark tartışma kültürü hakkında ne söylüyor?
+    </div>
+
+  <!-- Analiz soruları -->
+  <div class="panel-card">
+    <h3>💬 Tartışma Kalitesi</h3>
+
+    <div class="wlabel">Tartışmayı İlerletme Hataları</div>
+    <div class="warea h120">Yorumlarda tartışma kültürüne zarar veren davranışları listeleyin (kişiye saldırı, yanlış bilgi, konu dışı çıkma vb.)</div>
+
+    <div class="wlabel">İyi Tartışma Örnekleri</div>
+    <div class="warea h100">Hangi yorumlar tartışmayı olumlu yönde ilerletiyor? Neden?</div>
+
+    <div class="wlabel">Duygu ile Bilgi Dengesi</div>
+    <div class="warea h100">Duygusal yorumlar mı daha çok beğeni aldı, bilgi içerenler mi? Bu ne anlama geliyor?</div>
+
+    <div class="notice-box">
+      🔍 <strong>Dikkat:</strong> Prof. Kara ve Emre Doğan bazı yorumlara cevap verdi. Hangi yorumları seçtiler? Bu seçim bir tartışma stratejisi mi?
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Uzman Olarak Dikkat Et</strong>
+    Afişin yalnızca "iyi tartışın" demekle yetinemez. Yorumlardan gördüğün somut hataları (yanlış bilgi, kişiye saldırı, onay yanlılığı) afişine yansıt. Başlık ve slogan bu sorunlara doğrudan yanıt vermeli.
+  </div>
+
+  <!-- Afiş Tasarımı -->
+  <div class="panel-card">
+    <h3>✏️ Afiş Tasarımınız</h3>
+    <p style="font-size:11.5px; color:var(--sub); margin-bottom:10px;">Tartışma kültürünü geliştirmeye yönelik bir afiş hazırlayın.</p>
+
+    <div class="wlabel">Afiş Başlığı</div>
+    <div class="warea h80" style="font-family:'Fraunces',serif; font-size:14px;">Başlığını buraya yaz...</div>
+
+    <div class="wlabel">Slogan / Alt Başlık</div>
+    <div class="warea h80">Kısa, akılda kalıcı bir slogan...</div>
+
+    <div class="wlabel">Afiş İçeriği</div>
+    <div class="warea h140">Afişte ne göstereceksiniz? Hangi tartışma kurallarını vurgulayacaksınız? Yorumlardan hangi örnekleri alıyorsunuz?</div>
+
+    <div class="wlabel">Görsel & Renk Tercihiniz</div>
+    <div class="warea h110">Afişin renk paleti, görsel dili ve genel tasarım anlayışı nasıl olacak? Neden bu tercihleri yaptınız?</div>
+
+    <div class="wlabel">Hedef Kitleniz ve Mesajınız</div>
+    <div class="warea h140">Bu afiş kime hitap ediyor? Yorumlardan çıkardığınız hangi duyguya ve ihtiyaca yanıt veriyor? Neden bu mesajı seçtiniz?</div>
+  </div>
+
+</div><!-- /right-panel -->
+</div><!-- /layout -->
+</body>
+</html>
